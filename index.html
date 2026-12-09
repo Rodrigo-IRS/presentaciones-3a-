@@ -123,7 +123,9 @@ ul.rows.cols2 li{break-inside:avoid}
 .pill{z-index:30;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 p.timerline{position:relative;z-index:30;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #fsBtn{position:fixed;right:16px;bottom:54px;z-index:60;border:none;background:rgba(20,24,30,.55);color:#fff;font-family:inherit;font-size:15px;padding:8px 14px;border-radius:999px;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25)}
-#infoPill{position:fixed;top:10px;right:12px;z-index:70;background:rgba(20,24,30,.55);color:#fff;font-family:inherit;font-size:16px;line-height:1.3;padding:7px 14px;border-radius:999px;box-shadow:0 3px 8px rgba(0,0,0,.25);pointer-events:none;white-space:nowrap}
+#infoPill{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:70;background:rgba(20,24,30,.55);color:#fff;font-family:inherit;font-size:22px;line-height:1.3;padding:10px 22px;border-radius:999px;box-shadow:0 3px 8px rgba(0,0,0,.25);pointer-events:none;white-space:nowrap;min-width:340px;text-align:center;box-sizing:border-box}
+#infoPillTxt{display:inline-block;transition:opacity .35s ease}
+#infoPillTxt.oculto{opacity:0}
 </style>
 <style>
 /* ===== DECORACIÓN DICIEMBRE · INICIO (nieve, guirnalda de luces y adornos; quitar en enero este bloque de estilo, el HTML y el bloque de script marcados) ===== */
@@ -801,7 +803,7 @@ p.timerline{position:relative;z-index:30;pointer-events:auto;touch-action:manipu
 <button id="notesBtn" title="Guion del maestro (tecla N)">📋 Guion</button>
 <div id="counter"></div>
 <button id="fsBtn" type="button" title="Pantalla completa">⛶ Pantalla completa</button>
-<div id="infoPill" aria-hidden="true"></div>
+<div id="infoPill" aria-hidden="true"><span id="infoPillTxt"></span></div>
 <aside id="notes"><div class="ntitle">GUION DEL MAESTRO</div><div id="notesText"></div></aside>
 <script>
 
@@ -944,26 +946,42 @@ if(fsBtn){
   fsLabel();
 }
 
-/* Píldora informativa en vivo: fecha, hora, estación del año y clima */
+/* Píldora informativa en vivo y dinámica: rota fecha, hora, estación del año y clima, un dato a la vez */
 (function(){
   var pill=document.getElementById('infoPill');
   if(!pill){return;}
+  var txt=document.getElementById('infoPillTxt');
+  if(!txt){txt=pill;}
   var clima='';
+  var paso=0;
   function estacionDelMes(mes){
     if(mes===11||mes===0||mes===1){return '❄️ Invierno';}
     if(mes>=2&&mes<=4){return '🌸 Primavera';}
     if(mes>=5&&mes<=7){return '☀️ Verano';}
     return '🍂 Otoño';
   }
-  function pintarPildora(){
+  function segmentos(){
     var ahora=new Date();
     var fecha=new Intl.DateTimeFormat('es-MX',{weekday:'long',day:'numeric',month:'long'}).format(ahora);
     fecha=fecha.replace(',','');
     fecha=fecha.charAt(0).toUpperCase()+fecha.slice(1);
     var hora=new Intl.DateTimeFormat('es-MX',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(ahora);
-    var texto='📅 '+fecha+' · 🕐 '+hora+' · '+estacionDelMes(ahora.getMonth());
-    if(clima){texto+=' · '+clima;}
-    pill.textContent=texto;
+    var lista=['📅 '+fecha,'🕐 '+hora,estacionDelMes(ahora.getMonth())];
+    if(clima){lista.push(clima);}
+    return lista;
+  }
+  function mostrar(){
+    var lista=segmentos();
+    if(paso>=lista.length){paso=0;}
+    txt.textContent=lista[paso];
+    paso++;
+  }
+  function rotar(){
+    txt.classList.add('oculto');
+    setTimeout(function(){
+      mostrar();
+      txt.classList.remove('oculto');
+    },350);
   }
   function datosWMO(codigo,esDia){
     switch(codigo){
@@ -993,14 +1011,13 @@ if(fsBtn){
           var par=datosWMO(datos.current.weather_code,datos.current.is_day===1);
           if(par){
             clima=par[0]+' '+Math.round(datos.current.temperature_2m)+' °C · '+par[1];
-            pintarPildora();
           }
         }
       })
       .catch(function(){});
   }
-  pintarPildora();
-  setInterval(pintarPildora,20000);
+  mostrar();
+  setInterval(rotar,8000);
   cargarClima();
   setInterval(cargarClima,900000);
 })();
