@@ -125,8 +125,38 @@ p.timerline{position:relative;z-index:30;pointer-events:auto;touch-action:manipu
 #fsBtn{position:fixed;right:16px;bottom:54px;z-index:60;border:none;background:rgba(20,24,30,.55);color:#fff;font-family:inherit;font-size:15px;padding:8px 14px;border-radius:999px;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25)}
 #infoPill{position:fixed;top:10px;right:12px;z-index:70;background:rgba(20,24,30,.55);color:#fff;font-family:inherit;font-size:16px;line-height:1.3;padding:7px 14px;border-radius:999px;box-shadow:0 3px 8px rgba(0,0,0,.25);pointer-events:none;white-space:nowrap}
 </style>
+<style>
+/* ===== DECORACIÓN DICIEMBRE · INICIO (nieve, guirnalda de luces y adornos; quitar en enero este bloque de estilo, el HTML y el bloque de script marcados) ===== */
+#decoDic{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#decoNieve{position:absolute;inset:0}
+.deco-copo{position:absolute;top:-4vh;border-radius:50%;background:#fff;box-shadow:0 0 7px 2px rgba(130,165,205,.5);animation-name:decoNieve;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes decoNieve{0%{transform:translate3d(0,-4vh,0)}25%{transform:translate3d(1.3vw,24vh,0)}50%{transform:translate3d(-1.1vw,52vh,0)}75%{transform:translate3d(1vw,79vh,0)}100%{transform:translate3d(-.7vw,108vh,0)}}
+#decoLuces{position:absolute;top:0;left:0;right:0;height:76px}
+.deco-foco{position:absolute;width:12px;height:12px;border-radius:50%;animation-name:decoBrillo;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+.deco-foco::before{content:"";position:absolute;left:50%;top:-7px;width:2px;height:7px;transform:translateX(-50%);background:rgba(43,58,43,.5)}
+.deco-foco::after{content:"";position:absolute;left:50%;top:-10px;width:6px;height:5px;transform:translateX(-50%);border-radius:2px;background:#5a4632}
+@keyframes decoBrillo{0%,100%{opacity:.8;filter:brightness(1)}50%{opacity:1;filter:brightness(1.45)}}
+.deco-ad{position:absolute;line-height:1}
+#decoEstrella{left:258px;bottom:16px;font-size:40px;opacity:.92;filter:drop-shadow(0 0 7px rgba(227,160,8,.6));animation:decoPulso 3.6s ease-in-out infinite}
+@keyframes decoPulso{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+#decoEsfera{right:198px;bottom:16px;width:36px;height:52px}
+#decoEsfera .hilo{position:absolute;left:50%;top:0;transform:translateX(-50%);width:2px;height:13px;background:rgba(43,58,43,.45)}
+#decoEsfera .gancho{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:10px;height:8px;border-radius:3px;background:linear-gradient(#E9B949,#C98A12)}
+#decoEsfera .bola{position:absolute;left:0;bottom:0;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffb3ab,#C0392B 55%,#7e2318);box-shadow:0 0 14px rgba(192,57,43,.35),inset -5px -7px 9px rgba(0,0,0,.28);animation:decoPulso 4.4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){#decoDic{display:none}}
+/* ===== DECORACIÓN DICIEMBRE · FIN ===== */
+</style>
 </head>
 <body>
+<!-- ===== DECORACIÓN DICIEMBRE · INICIO (quitar en enero junto con el bloque de estilo y el bloque de script marcados) ===== -->
+<div id="decoDic" aria-hidden="true">
+  <div id="decoLuces"></div>
+  <div id="decoNieve"></div>
+  <div class="deco-ad" id="decoEstrella">⭐</div>
+  <div class="deco-ad" id="decoEsfera"><span class="hilo"></span><span class="gancho"></span><span class="bola"></span></div>
+</div>
+<!-- ===== DECORACIÓN DICIEMBRE · FIN ===== -->
+
 <div id="viewport"><main id="stage">
 <section class="slide" data-i="0" style="--c:#1F3A5F;background:#E8EBEF">
   <header class="band" style="background:#1F3A5F">🎄 Miércoles 9 de diciembre — ¡Buenos días, 3° A!</header>
@@ -974,6 +1004,85 @@ if(fsBtn){
   cargarClima();
   setInterval(cargarClima,900000);
 })();
+</script>
+<script>
+/* ===== DECORACIÓN DICIEMBRE · INICIO (nieve y guirnalda generadas; quitar en enero junto con el bloque de estilo y el HTML marcados) ===== */
+(function(){
+  "use strict";
+  var COLORES=[
+    ["#C0392B","rgba(192,57,43,.55)"],
+    ["#E9B949","rgba(201,138,18,.55)"],
+    ["#1E9E62","rgba(30,158,98,.55)"],
+    ["#0E9594","rgba(14,149,148,.55)"],
+    ["#C2255C","rgba(194,37,92,.55)"]
+  ];
+  /* --- Nieve cayendo sobre el fondo --- */
+  function nieve(){
+    var box=document.getElementById("decoNieve");
+    if(!box) return;
+    box.innerHTML="";
+    var n=innerWidth<700?34:52, i, f, s;
+    for(i=0;i<n;i++){
+      f=document.createElement("span");
+      f.className="deco-copo";
+      s=(3+Math.random()*6).toFixed(1);
+      f.style.width=s+"px";
+      f.style.height=s+"px";
+      f.style.left=(Math.random()*100).toFixed(2)+"%";
+      f.style.opacity=(0.4+Math.random()*0.5).toFixed(2);
+      f.style.animationDuration=(9+Math.random()*10).toFixed(1)+"s";
+      f.style.animationDelay=(-Math.random()*18).toFixed(1)+"s";
+      box.appendChild(f);
+    }
+  }
+  /* --- Guirnalda de luces colgando del borde superior --- */
+  function guirnalda(){
+    var box=document.getElementById("decoLuces");
+    if(!box) return;
+    box.innerHTML="";
+    var W=innerWidth, swag=300, depth=30, topY=2, NS="http://www.w3.org/2000/svg";
+    var svg=document.createElementNS(NS,"svg");
+    svg.setAttribute("width","100%");
+    svg.setAttribute("height","76");
+    svg.style.cssText="position:absolute;left:0;top:0";
+    var d="", n=Math.ceil(W/swag), s, x0, x1;
+    for(s=0;s<n;s++){
+      x0=s*swag;
+      x1=Math.min(W,(s+1)*swag);
+      d+="M"+x0+","+topY+" Q"+((x0+x1)/2)+","+(topY+2*depth)+" "+x1+","+topY+" ";
+    }
+    var p=document.createElementNS(NS,"path");
+    p.setAttribute("d",d);
+    p.setAttribute("fill","none");
+    p.setAttribute("stroke","rgba(43,58,43,.4)");
+    p.setAttribute("stroke-width","2");
+    svg.appendChild(p);
+    box.appendChild(svg);
+    var count=Math.max(4,Math.floor(W/62)), i, x, seg0, seg1, t, y, c, b;
+    for(i=0;i<count;i++){
+      x=(i+0.5)*(W/count);
+      seg0=Math.floor(x/swag)*swag;
+      seg1=Math.min(W,seg0+swag);
+      t=(x-seg0)/(seg1-seg0);
+      y=topY+4*depth*t*(1-t);
+      c=COLORES[i%COLORES.length];
+      b=document.createElement("div");
+      b.className="deco-foco";
+      b.style.left=(x-6)+"px";
+      b.style.top=(y+6)+"px";
+      b.style.background="radial-gradient(circle at 35% 32%,rgba(255,255,255,.95),"+c[0]+" 62%)";
+      b.style.boxShadow="0 0 12px 3px "+c[1];
+      b.style.animationDuration=(2.4+Math.random()*1.8).toFixed(2)+"s";
+      b.style.animationDelay=(-Math.random()*3).toFixed(2)+"s";
+      box.appendChild(b);
+    }
+  }
+  function todo(){ nieve(); guirnalda(); }
+  todo();
+  var rz;
+  addEventListener("resize",function(){ clearTimeout(rz); rz=setTimeout(todo,250); });
+})();
+/* ===== DECORACIÓN DICIEMBRE · FIN ===== */
 </script>
 </body>
 </html>
