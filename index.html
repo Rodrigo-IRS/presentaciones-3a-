@@ -962,7 +962,7 @@ if(fsBtn){
   }
   function segmentos(){
     var ahora=new Date();
-    var fecha=new Intl.DateTimeFormat('es-MX',{weekday:'long',day:'numeric',month:'long'}).format(ahora);
+    var fecha=new Intl.DateTimeFormat('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(ahora);
     fecha=fecha.replace(',','');
     fecha=fecha.charAt(0).toUpperCase()+fecha.slice(1);
     var hora=new Intl.DateTimeFormat('es-MX',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(ahora);
