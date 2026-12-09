@@ -954,10 +954,11 @@ if(fsBtn){
   if(!txt){txt=pill;}
   var clima='';
   var paso=0;
-  function estacionDelMes(mes){
-    if(mes===11||mes===0||mes===1){return '❄️ Invierno';}
-    if(mes>=2&&mes<=4){return '🌸 Primavera';}
-    if(mes>=5&&mes<=7){return '☀️ Verano';}
+  function estacionAstronomica(mes,dia){
+    var md=mes*100+dia;
+    if(md>=1121||md<=219){return '❄️ Invierno';}
+    if(md>=220&&md<=520){return '🌸 Primavera';}
+    if(md>=521&&md<=821){return '☀️ Verano';}
     return '🍂 Otoño';
   }
   function segmentos(){
@@ -966,7 +967,7 @@ if(fsBtn){
     fecha=fecha.replace(',','');
     fecha=fecha.charAt(0).toUpperCase()+fecha.slice(1);
     var hora=new Intl.DateTimeFormat('es-MX',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(ahora);
-    var lista=['📅 '+fecha,'🕐 '+hora,'📍 Ameluca, Pantepec, Puebla',estacionDelMes(ahora.getMonth())];
+    var lista=['📅 '+fecha,'🕐 '+hora,'📍 Ameluca, Pantepec, Puebla',estacionAstronomica(ahora.getMonth(),ahora.getDate())];
     if(clima){lista.push(clima);}
     return lista;
   }
