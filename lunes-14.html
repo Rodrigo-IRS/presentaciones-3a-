@@ -43,6 +43,12 @@ p.timerline.done{animation:blink .55s steps(2) 8}
 #notes{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(17,20,26,.96);color:#F2F4F7;padding:20px 30px 26px;font-size:19px;line-height:1.55;white-space:pre-line;max-height:46vh;overflow:auto;transform:translateY(105%);transition:transform .35s ease;border-top:4px solid #C98A12}
 #notes.open{transform:translateY(0)}
 #notes .ntitle{color:#E9B949;font-weight:700;font-size:15px;letter-spacing:.12em;margin-bottom:8px}
+/* Botón de cerrar del guion: en el iPad no hay tecla Esc, se cierra por toque */
+#notes{display:flex;flex-direction:column;overflow:hidden}
+#notes .nhead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:8px}
+#notes .nhead .ntitle{margin-bottom:0}
+#notesClose{flex:none;min-width:52px;min-height:48px;padding:12px 18px;border:2px solid #E9B949;border-radius:999px;background:rgba(233,185,73,.14);color:#FFD970;font-family:inherit;font-size:16px;font-weight:700;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#notesText{overflow:auto;min-height:0}
 button:focus-visible{outline:3px solid #FFD54F;outline-offset:2px}
 
 /* ===== v2: imágenes, animaciones y correcciones de forma ===== */
@@ -429,7 +435,7 @@ p.timerline{position:relative;z-index:30;pointer-events:auto;touch-action:manipu
 <div id="counter"></div>
 <button id="fsBtn" type="button" title="Pantalla completa">⛶ Pantalla completa</button>
 <div id="infoPill" aria-hidden="true"><span id="infoPillTxt"></span></div>
-<aside id="notes"><div class="ntitle">GUION DEL MAESTRO</div><div id="notesText"></div></aside>
+<aside id="notes"><div class="nhead"><div class="ntitle">GUION DEL MAESTRO</div><button id="notesClose" type="button" title="Cerrar guion (Esc)" aria-label="Cerrar guion">✕ Cerrar</button></div><div id="notesText"></div></aside>
 <script>
 
 const slides=[...document.querySelectorAll('.slide')];
@@ -455,6 +461,15 @@ document.getElementById('nextBtn').addEventListener('click',e=>{e.stopPropagatio
 document.getElementById('prevBtn').addEventListener('click',e=>{e.stopPropagation();prev()});
 function toggleNotes(force){notesPanel.classList.toggle('open',force!==undefined?force:!notesPanel.classList.contains('open'))}
 document.getElementById('notesBtn').addEventListener('click',e=>{e.stopPropagation();toggleNotes()});
+const notesCloseBtn=document.getElementById('notesClose');
+if(notesCloseBtn){
+  let ncLastTap=0;
+  const ncTap=e=>{e.stopPropagation();if(e.cancelable)e.preventDefault();const n=Date.now();if(n-ncLastTap<400)return;ncLastTap=n;toggleNotes(false)};
+  notesCloseBtn.addEventListener('pointerup',ncTap,true);
+  notesCloseBtn.addEventListener('touchend',ncTap,true);
+  notesCloseBtn.addEventListener('click',ncTap,true);
+  notesCloseBtn.addEventListener('touchstart',e=>{e.stopPropagation()},{passive:true});
+}
 document.getElementById('stage').addEventListener('click',e=>{
   if(e.target.closest('.pill,.timerline,table.ws td,.ws-clear'))return;
   const r=e.currentTarget.getBoundingClientRect();
@@ -463,7 +478,7 @@ document.getElementById('stage').addEventListener('click',e=>{
 });
 let tx=null;
 addEventListener('touchstart',e=>{
-  if(e.target.closest&&e.target.closest('.pill,.timerline,#fsBtn,table.ws td,.ws-clear')){tx=null;return}
+  if(e.target.closest&&e.target.closest('.pill,.timerline,#fsBtn,#notesClose,table.ws td,.ws-clear')){tx=null;return}
   tx=e.changedTouches[0].clientX;
 },{passive:true});
 addEventListener('touchend',e=>{
