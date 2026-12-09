@@ -92,6 +92,12 @@ ul.rows li:before{content:"\2022";position:absolute;left:10px;color:var(--c);fon
 #notes{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(17,20,26,.96);color:#F2F4F7;padding:20px 30px 26px;font-size:19px;line-height:1.55;white-space:pre-line;max-height:46vh;overflow:auto;transform:translateY(105%);transition:transform .35s ease;border-top:4px solid #C98A12}
 #notes.open{transform:translateY(0)}
 #notes .ntitle{color:#E9B949;font-weight:700;font-size:15px;letter-spacing:.12em;margin-bottom:8px}
+/* Botón de cerrar del guion: en el iPad no hay tecla Esc, se cierra por toque */
+#notes{display:flex;flex-direction:column;overflow:hidden}
+#notes .nhead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:8px}
+#notes .nhead .ntitle{margin-bottom:0}
+#notesClose{flex:none;min-width:52px;min-height:48px;padding:12px 18px;border:2px solid #E9B949;border-radius:999px;background:rgba(233,185,73,.14);color:#FFD970;font-family:'Baloo 2 Web','Century Gothic','Poppins Web',sans-serif;font-size:16px;font-weight:700;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#notesText{overflow:auto;min-height:0}
 #fsBtn{position:fixed;right:16px;bottom:54px;z-index:60;border:none;background:rgba(20,24,30,.55);color:#fff;font-family:inherit;font-size:15px;padding:8px 14px;border-radius:999px;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.25)}
 #infoPill{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:70;background:rgba(20,24,30,.55);color:#fff;font-family:'Baloo 2 Web','Century Gothic','Poppins Web',sans-serif;font-weight:600;font-size:22px;line-height:1.3;padding:10px 22px;border-radius:999px;box-shadow:0 3px 8px rgba(0,0,0,.25);pointer-events:none;white-space:nowrap;min-width:340px;text-align:center;box-sizing:border-box}
 #infoPillTxt{display:inline-block;transition:opacity .35s ease}
@@ -257,7 +263,7 @@ button:focus-visible{outline:3px solid #FFD54F;outline-offset:2px}
 <div id="counter"></div>
 <button id="fsBtn" type="button" title="Pantalla completa">⛶ Pantalla completa</button>
 <div id="infoPill" aria-hidden="true"><span id="infoPillTxt"></span></div>
-<aside id="notes"><div class="ntitle">GUION DEL MAESTRO</div><div id="notesText"></div></aside>
+<aside id="notes"><div class="nhead"><div class="ntitle">GUION DEL MAESTRO</div><button id="notesClose" type="button" title="Cerrar guion (Esc)" aria-label="Cerrar guion">✕ Cerrar</button></div><div id="notesText"></div></aside>
 <script>
 const slides=[...document.querySelectorAll('.slide')];
 const notes=["GUION DE IVÁN: Saluda al grupo y presenta el tema: «Hoy viajamos por las estaciones del año». Señala a la mascota y pide que la saluden.\nQUÉ HACE EL GRUPO: Escucha, saluda a la mascota y dice qué estaciones conoce.\nTIEMPO ESTIMADO: 3 min\nTRANSICIÓN: Pasa a la lección: qué es el otoño y cuándo empieza.","GUION DE IVÁN: Lee la lección en voz alta y subraya con el dedo las dos fechas clave: 22 de septiembre y 21 de diciembre. Explica que el solsticio es el día más corto del año.\nQUÉ HACE EL GRUPO: Escucha, sigue la lectura y repite en coro las dos fechas.\nTIEMPO ESTIMADO: 6-8 min\nTRANSICIÓN: Pasa a «Para copiar»: la frase del otoño, renglón por renglón.","GUION DE IVÁN: Lee la frase completa una vez y después renglón por renglón; espera a que la mayoría termine cada renglón antes de pasar al siguiente.\nQUÉ HACE EL GRUPO: Copia la frase en su cuaderno, renglón por renglón.\nTIEMPO ESTIMADO: 5 min\nTRANSICIÓN: Al terminar la copia, pasa a «Resuelve ahora».","GUION DE IVÁN: Lee la pregunta en voz alta y pide que piensen en silencio antes de tocar una respuesta. A quien acierte, pregúntale «¿cómo lo sabes?».\nQUÉ HACE EL GRUPO: Piensa, elige una opción y justifica su respuesta con las fechas de la lección.\nTIEMPO ESTIMADO: 4 min\nTRANSICIÓN: Pasa al temporizador de lectura en voz baja.","GUION DE IVÁN: Pone el anillo en marcha y recorre las mesas escuchando la lectura en voz baja; si alguien termina antes, le pide releer.\nQUÉ HACE EL GRUPO: Lee en voz baja su frase del otoño durante 30 segundos.\nTIEMPO ESTIMADO: 30 segundos (anillo) + 1 min de acomodo\nTRANSICIÓN: Al terminar el anillo, pasa al cierre.","GUION DE IVÁN: Celebra con el grupo: pide un aplauso y que dos o tres alumnos digan las fechas clave sin mirar. Cierra la muestra.\nQUÉ HACE EL GRUPO: Celebra, dice las fechas en coro y guarda su cuaderno.\nTIEMPO ESTIMADO: 3 min\nTRANSICIÓN: Fin de la muestra."];
@@ -284,6 +290,15 @@ document.getElementById('nextBtn').addEventListener('click',e=>{e.stopPropagatio
 document.getElementById('prevBtn').addEventListener('click',e=>{e.stopPropagation();prev()});
 function toggleNotes(force){notesPanel.classList.toggle('open',force!==undefined?force:!notesPanel.classList.contains('open'))}
 document.getElementById('notesBtn').addEventListener('click',e=>{e.stopPropagation();toggleNotes()});
+const notesCloseBtn=document.getElementById('notesClose');
+if(notesCloseBtn){
+  let ncLastTap=0;
+  const ncTap=e=>{e.stopPropagation();if(e.cancelable)e.preventDefault();const n=Date.now();if(n-ncLastTap<400)return;ncLastTap=n;toggleNotes(false)};
+  notesCloseBtn.addEventListener('pointerup',ncTap,true);
+  notesCloseBtn.addEventListener('touchend',ncTap,true);
+  notesCloseBtn.addEventListener('click',ncTap,true);
+  notesCloseBtn.addEventListener('touchstart',e=>{e.stopPropagation()},{passive:true});
+}
 document.getElementById('stage').addEventListener('click',e=>{
   if(e.target.closest('.ringtimer,.opt'))return;
   const r=e.currentTarget.getBoundingClientRect();
@@ -292,7 +307,7 @@ document.getElementById('stage').addEventListener('click',e=>{
 });
 let tx=null;
 addEventListener('touchstart',e=>{
-  if(e.target.closest&&e.target.closest('.ringtimer,.opt,#fsBtn')){tx=null;return}
+  if(e.target.closest&&e.target.closest('.ringtimer,.opt,#fsBtn,#notesClose')){tx=null;return}
   tx=e.changedTouches[0].clientX;
 },{passive:true});
 addEventListener('touchend',e=>{
