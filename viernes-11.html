@@ -1052,7 +1052,7 @@ if(fsBtn){
   fsLabel();
 }
 
-/* Píldora informativa en vivo y dinámica: rota fecha, hora, estación del año y clima, un dato a la vez */
+/* Píldora informativa en vivo y dinámica: rota fecha, hora, ubicación, estación del año y clima, un dato a la vez */
 (function(){
   var pill=document.getElementById('infoPill');
   if(!pill){return;}
@@ -1072,7 +1072,7 @@ if(fsBtn){
     fecha=fecha.replace(',','');
     fecha=fecha.charAt(0).toUpperCase()+fecha.slice(1);
     var hora=new Intl.DateTimeFormat('es-MX',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(ahora);
-    var lista=['📅 '+fecha,'🕐 '+hora,estacionDelMes(ahora.getMonth())];
+    var lista=['📅 '+fecha,'🕐 '+hora,'📍 Ameluca, Pantepec, Puebla',estacionDelMes(ahora.getMonth())];
     if(clima){lista.push(clima);}
     return lista;
   }
