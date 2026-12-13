@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- S1-Lunes_WEB_v4.0 -->
+<!-- S1-Lunes_WEB_v4.1 -->
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
@@ -161,6 +161,18 @@ p.timerline{position:relative;z-index:30;pointer-events:auto;touch-action:manipu
 .tbtn{display:inline-block;margin:14px 8px 0 0;background:#fff;border:2px solid var(--c);color:#263238;font-family:inherit;font-size:19px;font-weight:700;padding:11px 18px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ansbox{margin-top:14px;background:rgba(255,255,255,.8);border:2px dashed var(--c);border-radius:14px;padding:14px 18px;font-size:26px;line-height:1.45;text-align:left}
 .ansbox[hidden]{display:none}
+.reveal-modal{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:18px}
+.reveal-modal[hidden]{display:none!important}
+.reveal-backdrop{position:absolute;inset:0;border:none;background:rgba(13,17,23,.66);cursor:pointer}
+.reveal-card{position:relative;width:min(900px,100%);max-height:calc(100vh - 36px);display:flex;flex-direction:column;background:#fff;border:3px solid var(--reveal-c,#B57C10);border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.42);padding:20px 22px 24px;color:#263238}
+.reveal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px;flex:none}
+.reveal-title{font-size:24px;line-height:1.25;font-weight:800;color:#263238}
+.reveal-close{flex:none;min-width:52px;min-height:48px;padding:12px 18px;border:2px solid var(--reveal-c,#B57C10);border-radius:999px;background:#263238;color:#fff;font-family:inherit;font-size:18px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.reveal-close:focus-visible,.reveal-backdrop:focus-visible{outline:4px solid #B57C10;outline-offset:3px}
+.reveal-body{overflow:auto;min-height:0;font-size:26px;line-height:1.45;padding-right:2px}
+.reveal-body>.ansbox{margin-top:0}
+.reveal-body>.screenwrite{margin-top:0}
+
 .chkrow,.aerow{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:2px solid rgba(0,0,0,.09);flex-wrap:wrap;text-align:left}
 .chkrow:last-child,.aerow:last-child{border-bottom:none}
 .chkrow .crit,.aerow .crit{flex:1 1 280px}
@@ -626,6 +638,14 @@ select.conn-sel{font-family:inherit;font-size:23px;font-weight:700;padding:7px 1
 <div id="counter"></div>
 <button id="fsBtn" type="button" title="Pantalla completa">⛶ Pantalla completa</button>
 <div id="infoPill" aria-hidden="true"><span id="infoPillTxt"></span></div>
+
+<div id="revealModal" class="reveal-modal" hidden role="dialog" aria-modal="true" aria-labelledby="revealTitle">
+<button id="revealBackdrop" class="reveal-backdrop" type="button" aria-label="Cerrar ventana"></button>
+<div id="revealCard" class="reveal-card" role="document">
+<div class="reveal-head"><div id="revealTitle" class="reveal-title">Información</div><button id="revealClose" class="reveal-close ctl" type="button" aria-label="Cerrar ventana">✕ Cerrar</button></div>
+<div id="revealBody" class="reveal-body"></div>
+</div>
+</div>
 <aside id="notes"><div class="nhead"><div class="ntitle">GUION DEL MAESTRO</div><button id="notesClose" type="button" title="Cerrar guion (Esc)" aria-label="Cerrar guion">✕ Cerrar</button></div><div id="notesText"></div></aside>
 <script>
 
@@ -949,9 +969,60 @@ function armTap(el,fn){
   el.addEventListener('click',h,true);
   el.addEventListener('touchstart',e=>{e.stopPropagation()},{passive:true});
 }
+const revealModal=document.getElementById('revealModal');
+const revealCard=document.getElementById('revealCard');
+const revealBody=document.getElementById('revealBody');
+const revealTitle=document.getElementById('revealTitle');
+const revealClose=document.getElementById('revealClose');
+const revealBackdrop=document.getElementById('revealBackdrop');
+let revealActive=null,revealHome=null,revealOpener=null;
+function closeReveal(){
+  if(!revealActive)return;
+  revealActive.querySelectorAll('.ansbox,.screenwrite').forEach(x=>{x.hidden=true});
+  revealActive.hidden=true;
+  if(revealHome&&revealHome.parentNode)revealHome.parentNode.replaceChild(revealActive,revealHome);
+  revealActive=null;revealHome=null;
+  revealModal.hidden=true;
+  if(revealOpener&&document.contains(revealOpener))revealOpener.focus({preventScroll:true});
+  revealOpener=null;
+}
+function openReveal(btn,target){
+  if(revealActive)closeReveal();
+  revealOpener=btn;
+  const slide=btn.closest('.slide');
+  const color=slide?getComputedStyle(slide).getPropertyValue('--c').trim():'';
+  if(color){revealModal.style.setProperty('--c',color);revealModal.style.setProperty('--reveal-c',color);}
+  revealTitle.textContent=btn.textContent.trim().replace(/\s+/g,' ');
+  revealHome=document.createComment('reveal-home-'+target.id);
+  target.parentNode.insertBefore(revealHome,target);
+  revealBody.appendChild(target);
+  target.hidden=false;
+  revealActive=target;
+  revealModal.hidden=false;
+  setTimeout(()=>{const f=target.querySelector('input,textarea,select');if(f)f.focus({preventScroll:true});else revealClose.focus({preventScroll:true});},60);
+}
 document.querySelectorAll('[data-ans]').forEach(b=>{
-  armTap(b,()=>{const t=document.getElementById(b.dataset.ans);if(t)t.hidden=!t.hidden;});
+  armTap(b,()=>{
+    const target=document.getElementById(b.dataset.ans);
+    if(!target)return;
+    if(b.closest('#revealModal')){
+      target.hidden=!target.hidden;
+      if(!target.hidden){const f=target.querySelector('input,textarea,select');if(f)setTimeout(()=>f.focus({preventScroll:true}),40);}
+      return;
+    }
+    openReveal(b,target);
+  });
 });
+armTap(revealClose,closeReveal);
+armTap(revealBackdrop,closeReveal);
+['touchstart','touchend','pointerdown','pointerup','click','wheel'].forEach(ev=>{revealModal.addEventListener(ev,e=>{e.stopPropagation();});});
+document.addEventListener('keydown',e=>{
+  if(revealModal.hidden)return;
+  if(e.key==='Escape'||e.key.startsWith('Arrow')||e.key===' '||e.key==='PageDown'||e.key==='PageUp'){
+    e.preventDefault();e.stopPropagation();
+    if(e.key==='Escape')closeReveal();
+  }
+},true);
 document.querySelectorAll('.face').forEach(b=>{
   armTap(b,()=>{
     marked.ae[b.dataset.ae]=b.dataset.val;
