@@ -1,36 +1,47 @@
-/* Service worker del deck del lunes 14 (S1-Lunes_WEB v4.1): modo sin señal.
-   Sólo atiende las peticiones de lunes-14.html; todo lo demás pasa directo a la red.
-   Estrategia: red primero (siempre la versión más nueva con internet) y la
-   copia guardada como respaldo cuando no hay señal. */
-const CACHE = 'lunes14-v41';
-const PAGE = '/lunes-14.html';
+/* Service worker del sitio de presentaciones de 3° A.
+   Nació con el deck del lunes 14 (S1-Lunes_WEB v4.1) y desde Indice_WEB_v1.1
+   también guarda el índice (hub) para que abra sin señal tras la primera
+   visita. Es UN solo service worker para todo el sitio: el ámbito (la raíz)
+   sólo admite un registro, así que el índice y el deck del lunes registran
+   este mismo archivo.
+   Estrategia en ambas páginas: red primero (siempre la versión más nueva con
+   internet) y la copia guardada como respaldo cuando no hay señal. */
+const CACHE_LUNES = 'lunes14-v41';
+const CACHE_HUB = 'hub-v1';
+const PAGE_LUNES = '/lunes-14.html';
+const PAGES_HUB = ['/', '/index.html'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE)
-      .then((c) => c.add(PAGE))
-      .then(() => self.skipWaiting())
+    Promise.all([
+      caches.open(CACHE_LUNES).then((c) => c.add(PAGE_LUNES)).catch(() => {}),
+      caches.open(CACHE_HUB).then((c) => c.addAll(PAGES_HUB)).catch(() => {})
+    ]).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_LUNES && k !== CACHE_HUB).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
-  if (url.pathname !== PAGE) return; // cualquier otra ruta: red normal, sin intervenir
+  let cacheName = null;
+  let key = null;
+  if (url.pathname === PAGE_LUNES) { cacheName = CACHE_LUNES; key = PAGE_LUNES; }
+  else if (url.pathname === '/' || url.pathname === '/index.html') { cacheName = CACHE_HUB; key = url.pathname; }
+  if (!cacheName) return; // cualquier otra ruta: red normal, sin intervenir
   e.respondWith(
     fetch(e.request)
       .then((r) => {
         const copy = r.clone();
-        caches.open(CACHE).then((c) => c.put(PAGE, copy));
+        caches.open(cacheName).then((c) => c.put(key, copy));
         return r;
       })
-      .catch(() => caches.match(PAGE))
+      .catch(() => caches.match(key))
   );
 });
