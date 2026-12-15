@@ -9,7 +9,7 @@
    internet) y la copia guardada como respaldo cuando no hay señal. */
 const CACHE_LUNES = 'lunes14-v41';
 const CACHE_HUB = 'hub-v1';
-const CACHE_MARTES = 'martes15-v1';
+const CACHE_MARTES = 'martes15-v11';
 const PAGE_LUNES = '/lunes-14.html';
 const PAGE_MARTES = '/martes-15.html';
 const PAGES_HUB = ['/', '/index.html'];

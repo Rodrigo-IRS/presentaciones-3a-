@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- S2-Martes_WEB_v1.0 -->
+<!-- S2-Martes_WEB_v1.1 -->
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
@@ -195,6 +195,7 @@ p.timerline{position:relative;z-index:30;pointer-events:auto;touch-action:manipu
 .dtable td .blank{border-color:rgba(0,0,0,.4)}
 select.conn-sel{font-family:inherit;font-size:23px;font-weight:700;padding:7px 10px;border:2px solid var(--c);border-radius:12px;background:#fff;color:#263238;max-width:46vw}
 .bigemoji{font-size:44px;letter-spacing:8px}
+.optbtn{min-width:66px;min-height:50px;font-family:inherit;font-size:23px;font-weight:700;border-radius:12px;border:2px solid var(--c);background:#fff;color:#263238;cursor:pointer;padding:10px 20px;margin:6px 8px 0 0} .optbtn.sel{background:var(--c);color:#fff}
 </style>
 </head>
 <body>
@@ -214,7 +215,7 @@ select.conn-sel{font-family:inherit;font-size:23px;font-weight:700;padding:7px 1
   <div class="card" style="border-color:#1F3A5F">
     <div class="body" style="font-size:27px">
 <p class="bp" style=" font-weight:700;">¡Buenos días, 3° A! 👋 Hoy vamos a…</p>
-<ul class="rows"><li>🔢 S2-A3 · Sucesión numérica: contamos dulces, botellas y aguinaldos</li><li>💌 S2-A4 · Tarjeta navideña: planeo y creo mi tarjeta</li><li>🍎 Recreo</li><li>🎨 Creo mi tarjeta en la hoja de color</li></ul>
+<ul class="rows"><li>🧠 Memoria de números · Abrimos el día memorizando</li><li>🔢 S2-A3 · Sucesión numérica: contamos dulces, botellas y aguinaldos</li><li>💌 S2-A4 · Tarjeta navideña: planeo y creo mi tarjeta</li><li>🍎 Recreo</li><li>🧠 Memoria de palabras · Al volver del recreo</li><li>📚 Lectura en pirámide · Una aventura entre las estrellas</li><li>🎨 Creo mi tarjeta en la hoja de color</li></ul>
 <p class="bp" style="">Nuestras rutinas: 👀 miro · 👂 escucho · ✋ levanto la mano · 🧼 manos limpias</p>
 <p class="bp" style=" font-weight:700;">Materiales: cuaderno de Lenguajes, cuaderno de Saberes y Pensamiento Científico, lápiz y tarjetas de conteo</p>
     </div>
@@ -222,9 +223,32 @@ select.conn-sel{font-family:inherit;font-size:23px;font-weight:700;padding:7px 1
   <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
 </section>
 
-<section class="slide" data-i="1" style="--c:#0E9594;background:#E7F4F4">
+<section class="slide" data-i="1" style="--c:#2B5EA7;background:#EAEFF6">
+  <header class="band" style="background:#2B5EA7">🧠 Memoria de números — Observa y memoriza</header>
+  <div class="track"><div class="fillbar" style="width:3.7%;background:#2B5EA7"></div></div>
+  <div class="card" style="border-color:#2B5EA7">
+    <div class="body" style="font-size:28px">
+<p class="bp" style=" font-weight:700;">Observa los números durante 30 segundos. ¡Memorízalos en orden! 👀</p>
+<p class="bp" style="text-align:center"><span style="display:inline-block;background:#fff;border:3px solid #2B5EA7;border-radius:16px;padding:10px 22px;margin:6px;font-size:44px;font-weight:800">4</span><span style="display:inline-block;background:#fff;border:3px solid #2B5EA7;border-radius:16px;padding:10px 22px;margin:6px;font-size:44px;font-weight:800">8</span><span style="display:inline-block;background:#fff;border:3px solid #2B5EA7;border-radius:16px;padding:10px 22px;margin:6px;font-size:44px;font-weight:800">2</span><span style="display:inline-block;background:#fff;border:3px solid #2B5EA7;border-radius:16px;padding:10px 22px;margin:6px;font-size:44px;font-weight:800">9</span><span style="display:inline-block;background:#fff;border:3px solid #2B5EA7;border-radius:16px;padding:10px 22px;margin:6px;font-size:44px;font-weight:800">5</span></p>
+<p class="bp" style="">Cuando tu maestro diga "¡a cubrir!", ya no podrás verlos. 🙈</p>
+    </div>
+  </div>
+  <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
+</section><section class="slide" data-i="2" style="--c:#2B5EA7;background:#EAEFF6">
+  <header class="band" style="background:#2B5EA7">🧠 Memoria de números — ¡A escribir!</header>
+  <div class="track"><div class="fillbar" style="width:7.41%;background:#2B5EA7"></div></div>
+  <div class="card" style="border-color:#2B5EA7">
+    <div class="body" style="font-size:28px">
+<p class="bp" style=" font-weight:700;">Sin mirar: escribe en tu cuaderno los números en el mismo orden. ✏️</p>
+<p class="bp" style="">¿Recordaste los cinco? Compruébalo con tu compañero.</p>
+<div><button class="tbtn ctl" type="button" data-ans="ans-mem-num">👁 Ver los números (maestro)</button></div>
+<div class="ansbox" id="ans-mem-num" hidden><strong>4 · 8 · 2 · 9 · 5</strong> — en ése orden.</div>
+    </div>
+  </div>
+  <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
+</section><section class="slide" data-i="3" style="--c:#0E9594;background:#E7F4F4">
   <header class="band" style="background:#0E9594">🔁 Repaso de ayer · S2-A1 — Describo la posada en orden</header>
-  <div class="track"><div class="fillbar" style="width:5.56%;background:#0E9594"></div></div>
+  <div class="track"><div class="fillbar" style="width:11.11%;background:#0E9594"></div></div>
   <div class="card" style="border-color:#0E9594">
     <div class="body" style="font-size:29px">
 <p class="bp" style=" font-weight:700;">Ayer contamos la posada EN ORDEN, con tres escalones:</p>
@@ -236,9 +260,9 @@ select.conn-sel{font-family:inherit;font-size:23px;font-weight:700;padding:7px 1
   <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
 </section>
 
-<section class="slide" data-i="2" style="--c:#0E9594;background:#E7F4F4">
+<section class="slide" data-i="4" style="--c:#0E9594;background:#E7F4F4">
   <header class="band" style="background:#0E9594">🔁 Repaso de ayer · S2-A2 — Nos organizamos para el convivio</header>
-  <div class="track"><div class="fillbar" style="width:11.11%;background:#0E9594"></div></div>
+  <div class="track"><div class="fillbar" style="width:14.81%;background:#0E9594"></div></div>
   <div class="card" style="border-color:#0E9594">
     <div class="body" style="font-size:29px">
 <p class="bp" style=" font-weight:700;">Ayer acordamos las COMISIONES del convivio del jueves: cada grupo se encarga de una tarea.</p>
@@ -249,9 +273,9 @@ select.conn-sel{font-family:inherit;font-size:23px;font-weight:700;padding:7px 1
   <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
 </section>
 
-<section class="slide" data-i="3" style="--c:#2B5EA7;background:#EAEFF6">
+<section class="slide" data-i="5" style="--c:#2B5EA7;background:#EAEFF6">
   <header class="band" style="background:#2B5EA7">🔢 La sucesión numérica de la posada · S2-A3</header>
-  <div class="track"><div class="fillbar" style="width:16.67%;background:#2B5EA7"></div></div>
+  <div class="track"><div class="fillbar" style="width:18.52%;background:#2B5EA7"></div></div>
   <div class="card" style="border-color:#2B5EA7">
     <div class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.9 7.5.7-5.6 5 1.6 7.4L12 18l-6.6 3.8L7 14.4 1.4 9.4l7.5-.7z"/></svg></div>
     <div class="body" style="font-size:31px">
@@ -263,7 +287,7 @@ select.conn-sel{font-family:inherit;font-size:23px;font-weight:700;padding:7px 1
   <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
 </section>
 
-<section class="slide" data-i="4" style="--c:#2B5EA7;background:#EAEFF6">
+<section class="slide" data-i="6" style="--c:#2B5EA7;background:#EAEFF6">
   <header class="band" style="background:#2B5EA7">📖 Lección · S2-A3 — Subir y bajar contando</header>
   <div class="track"><div class="fillbar" style="width:22.22%;background:#2B5EA7"></div></div>
   <div class="card" style="border-color:#2B5EA7">
@@ -277,9 +301,9 @@ select.conn-sel{font-family:inherit;font-size:23px;font-weight:700;padding:7px 1
   <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
 </section>
 
-<section class="slide" data-i="5" style="--c:#0E9594;background:#E7F4F4">
+<section class="slide" data-i="7" style="--c:#0E9594;background:#E7F4F4">
   <header class="band" style="background:#0E9594">👨‍🏫 Ejemplo paso a paso · S2-A3 — Desde 1 487</header>
-  <div class="track"><div class="fillbar" style="width:27.78%;background:#0E9594"></div></div>
+  <div class="track"><div class="fillbar" style="width:25.93%;background:#0E9594"></div></div>
   <div class="card" style="border-color:#0E9594">
     <div class="body" style="font-size:27px">
 <p class="bp" style=""><span class="stepchip">Paso 1</span>Subo de 1 en 1: sumo 1 a las unidades ➕</p>
@@ -292,9 +316,9 @@ select.conn-sel{font-family:inherit;font-size:23px;font-weight:700;padding:7px 1
   <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
 </section>
 
-<section class="slide" data-i="6" style="--c:#0E9594;background:#E7F4F4">
+<section class="slide" data-i="8" style="--c:#0E9594;background:#E7F4F4">
   <header class="band" style="background:#0E9594">🤝 Práctica guiada en parejas · S2-A3</header>
-  <div class="track"><div class="fillbar" style="width:33.33%;background:#0E9594"></div></div>
+  <div class="track"><div class="fillbar" style="width:29.63%;background:#0E9594"></div></div>
   <div class="card" style="border-color:#0E9594">
     <div class="body" style="font-size:28px">
 <ul class="rows"><li>🗣️ <strong>Pareja A</strong> cuenta subiendo desde 3 250, de 10 en 10.</li><li>🗣️ <strong>Pareja B</strong> cuenta bajando desde 3 250, de 10 en 10.</li><li>🔎 Pista: solo cambia la cifra de las <strong>DECENAS</strong>: 5 → 6 → 7…</li><li>🔄 Cambien de turno: quien subía, ahora baja.</li></ul>
@@ -305,9 +329,9 @@ select.conn-sel{font-family:inherit;font-size:23px;font-weight:700;padding:7px 1
   <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
 </section>
 
-<section class="slide" data-i="7" style="--c:#C0392B;background:#F9EBEA">
+<section class="slide" data-i="9" style="--c:#C0392B;background:#F9EBEA">
   <header class="band" style="background:#C0392B">✏️ Para copiar · S2-A3 — Actividad completa</header>
-  <div class="track"><div class="fillbar" style="width:38.89%;background:#C0392B"></div></div>
+  <div class="track"><div class="fillbar" style="width:33.33%;background:#C0392B"></div></div>
   <div class="card" style="border-color:#C0392B">
     <div class="body" style="font-size:25px">
 <p class="bp" style="">A partir del número dado, escribe la serie subiendo y bajando:</p>
@@ -322,9 +346,9 @@ select.conn-sel{font-family:inherit;font-size:23px;font-weight:700;padding:7px 1
   <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
 </section>
 
-<section class="slide" data-i="8" style="--c:#B57C10;background:#FAF3E7">
+<section class="slide" data-i="10" style="--c:#B57C10;background:#FAF3E7">
   <header class="band" style="background:#B57C10">🧑‍🎓 A trabajar · S2-A3</header>
-  <div class="track"><div class="fillbar" style="width:44.44%;background:#C98A12"></div></div>
+  <div class="track"><div class="fillbar" style="width:37.04%;background:#C98A12"></div></div>
   <div class="card" style="border-color:#C98A12">
     <div class="body" style="font-size:29px">
 <p class="bp" style=" font-weight:700;">🤫✏️ ¡A trabajar en mi cuaderno!</p>
@@ -337,9 +361,9 @@ select.conn-sel{font-family:inherit;font-size:23px;font-weight:700;padding:7px 1
   <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
 </section>
 
-<section class="slide" data-i="9" style="--c:#C2255C;background:#F9E9EF">
+<section class="slide" data-i="11" style="--c:#C2255C;background:#F9E9EF">
   <header class="band" style="background:#C2255C">🧠 Comprobamos · S2-A3 — ¿Sube o baja?</header>
-  <div class="track"><div class="fillbar" style="width:50.0%;background:#C2255C"></div></div>
+  <div class="track"><div class="fillbar" style="width:40.74%;background:#C2255C"></div></div>
   <div class="card" style="border-color:#C2255C">
     <div class="body" style="font-size:26px">
 <ul class="rows"><li>⬆️ 1 487, 1 488, 1 489… → <strong>ASCENDENTE</strong> ✔</li><li>⬇️ 3 250, 3 240, 3 230… → <strong>DESCENDENTE</strong> ✔</li><li>🌉 El puente: 999 → 1 000 ya no nos detiene.</li></ul>
@@ -351,9 +375,9 @@ select.conn-sel{font-family:inherit;font-size:23px;font-weight:700;padding:7px 1
   <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
 </section>
 
-<section class="slide" data-i="10" style="--c:#1F3A5F;background:#E8EBEF">
+<section class="slide" data-i="12" style="--c:#1F3A5F;background:#E8EBEF">
   <header class="band" style="background:#1F3A5F">🍎 ¡Recreo!</header>
-  <div class="track"><div class="fillbar" style="width:55.56%;background:#1F3A5F"></div></div>
+  <div class="track"><div class="fillbar" style="width:44.44%;background:#1F3A5F"></div></div>
   <div class="card" style="border-color:#1F3A5F">
     <div class="body" style="font-size:31px">
 <p class="bp bigemoji" style="">⚽ 🍎 🏃</p>
@@ -364,9 +388,80 @@ select.conn-sel{font-family:inherit;font-size:23px;font-weight:700;padding:7px 1
   <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
 </section>
 
-<section class="slide" data-i="11" style="--c:#1F3A5F;background:#E8EBEF">
+<section class="slide" data-i="13" style="--c:#6C4AB0;background:#F1ECFA">
+  <header class="band" style="background:#6C4AB0">🧠 Memoria de palabras — Lee y memoriza</header>
+  <div class="track"><div class="fillbar" style="width:48.15%;background:#6C4AB0"></div></div>
+  <div class="card" style="border-color:#6C4AB0">
+    <div class="body" style="font-size:28px">
+<p class="bp" style=" font-weight:700;">Lee las palabras durante 30 segundos. ¡Memorízalas! 👀 Son las palabras de nuestra posada.</p>
+<p class="bp" style="text-align:center"><span style="display:inline-block;background:#fff;border:3px solid #6C4AB0;border-radius:999px;padding:10px 24px;margin:6px;font-size:34px;font-weight:800">🕯️ Vela</span><span style="display:inline-block;background:#fff;border:3px solid #6C4AB0;border-radius:999px;padding:10px 24px;margin:6px;font-size:34px;font-weight:800">🏮 Farol</span><span style="display:inline-block;background:#fff;border:3px solid #6C4AB0;border-radius:999px;padding:10px 24px;margin:6px;font-size:34px;font-weight:800">🍵 Ponche</span><span style="display:inline-block;background:#fff;border:3px solid #6C4AB0;border-radius:999px;padding:10px 24px;margin:6px;font-size:34px;font-weight:800">🪅 Piñata</span><span style="display:inline-block;background:#fff;border:3px solid #6C4AB0;border-radius:999px;padding:10px 24px;margin:6px;font-size:34px;font-weight:800">🍬 Dulce</span><span style="display:inline-block;background:#fff;border:3px solid #6C4AB0;border-radius:999px;padding:10px 24px;margin:6px;font-size:34px;font-weight:800">⭐ Estrella</span></p>
+<p class="bp" style="">Cuando tu maestro diga "¡a cubrir!", ya no podrás verlas. 🙈</p>
+    </div>
+  </div>
+  <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
+</section><section class="slide" data-i="14" style="--c:#6C4AB0;background:#F1ECFA">
+  <header class="band" style="background:#6C4AB0">🧠 Memoria de palabras — ¡A escribir!</header>
+  <div class="track"><div class="fillbar" style="width:51.85%;background:#6C4AB0"></div></div>
+  <div class="card" style="border-color:#6C4AB0">
+    <div class="body" style="font-size:28px">
+<p class="bp" style=" font-weight:700;">Sin mirar: escribe en tu cuaderno todas las palabras que recuerdes. ✏️</p>
+<p class="bp" style="">Al rato, ésas palabras te van a servir para desear en tu tarjeta navideña. 💌</p>
+<div><button class="tbtn ctl" type="button" data-ans="ans-mem-pal">👁 Ver las palabras (maestro)</button></div>
+<div class="ansbox" id="ans-mem-pal" hidden><strong>Vela · Farol · Ponche · Piñata · Dulce · Estrella</strong> — seis palabras.</div>
+    </div>
+  </div>
+  <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
+</section><section class="slide" data-i="15" style="--c:#6C4AB0;background:#F1ECFA">
+  <header class="band" style="background:#6C4AB0">📚 Lectura en pirámide — Una aventura entre las estrellas</header>
+  <div class="track"><div class="fillbar" style="width:55.56%;background:#6C4AB0"></div></div>
+  <div class="card" style="border-color:#6C4AB0">
+    <div class="body" style="font-size:23px">
+<p class="bp" style=" font-weight:700;">Leemos de arriba hacia abajo, todos juntos. Cada renglón crece un poquito más. 👇</p>
+<p style="margin:3px auto;padding:5px 12px;border-radius:999px;background:#FDE7F3;width:34%;text-align:center;font-weight:600">Valentina</p><p style="margin:3px auto;padding:5px 12px;border-radius:999px;background:#FFF3CD;width:44%;text-align:center;font-weight:600">soñaba viajar</p><p style="margin:3px auto;padding:5px 12px;border-radius:999px;background:#E2F0D9;width:56%;text-align:center;font-weight:600">hacia otros planetas.</p><p style="margin:3px auto;padding:5px 12px;border-radius:999px;background:#DDEBF7;width:68%;text-align:center;font-weight:600">Una noche imaginó despegar</p><p style="margin:3px auto;padding:5px 12px;border-radius:999px;background:#E8DAEF;width:76%;text-align:center;font-weight:600">dentro de su nave espacial.</p><p style="margin:3px auto;padding:5px 12px;border-radius:999px;background:#FDE7F3;width:84%;text-align:center;font-weight:600">Cruzó enormes galaxias llenas de estrellas.</p><p style="margin:3px auto;padding:5px 12px;border-radius:999px;background:#FFF3CD;width:90%;text-align:center;font-weight:600">Después contempló cometas brillantes junto al universo.</p><p style="margin:3px auto;padding:5px 12px;border-radius:999px;background:#E2F0D9;width:95%;text-align:center;font-weight:600">Encontró mundos desconocidos donde habitaban criaturas muy amistosas.</p><p style="margin:3px auto;padding:5px 12px;border-radius:999px;background:#DDEBF7;width:98%;text-align:center;font-weight:600">Aquellos seres compartieron historias maravillosas sobre sus lejanas aventuras.</p><p style="margin:3px auto;padding:5px 12px;border-radius:999px;background:#E8DAEF;width:100%;text-align:center;font-weight:600">Finalmente despertó feliz, deseando convertirse algún día en gran astronauta.</p>
+<p class="bp" style="font-size:17px">Lectura en pirámide · Web del Maestro CMF</p>
+    </div>
+  </div>
+  <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
+</section><section class="slide" data-i="16" style="--c:#6C4AB0;background:#F1ECFA">
+  <header class="band" style="background:#6C4AB0">🧠 Pregunta 1 de la lectura · Responde</header>
+  <div class="track"><div class="fillbar" style="width:59.26%;background:#6C4AB0"></div></div>
+  <div class="card" style="border-color:#6C4AB0">
+    <div class="body" style="font-size:30px">
+<p class="bp" style=" font-weight:700;">¿Hacia dónde soñaba viajar Valentina?</p>
+<p class="bp" style="">Respóndela en voz alta con tu compañero. 🗣️</p>
+<div><button class="tbtn ctl" type="button" data-ans="ans-pir-1">👁 Ver la respuesta (maestro)</button></div>
+<div class="ansbox" id="ans-pir-1" hidden>Hacia otros planetas. 🪐</div>
+    </div>
+  </div>
+  <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
+</section><section class="slide" data-i="17" style="--c:#6C4AB0;background:#F1ECFA">
+  <header class="band" style="background:#6C4AB0">🧠 Pregunta 2 de la lectura · Marca con una X</header>
+  <div class="track"><div class="fillbar" style="width:62.96%;background:#6C4AB0"></div></div>
+  <div class="card" style="border-color:#6C4AB0">
+    <div class="body" style="font-size:28px">
+<p class="bp" style=" font-weight:700;">¿Cómo eran las criaturas que encontró Valentina?</p>
+<p class="bp" style="">Toca tu respuesta:</p>
+<div><button class="optbtn ctl" type="button" data-opt="pir2">Amistosas.</button><button class="optbtn ctl" type="button" data-opt="pir2">Peligrosas.</button><button class="optbtn ctl" type="button" data-opt="pir2">Miedosas.</button></div>
+<div><button class="tbtn ctl" type="button" data-ans="ans-pir-2">👁 Ver la respuesta (maestro)</button></div>
+<div class="ansbox" id="ans-pir-2" hidden><strong>Amistosas.</strong> ✅ El texto dice: "criaturas muy amistosas".</div>
+    </div>
+  </div>
+  <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
+</section><section class="slide" data-i="18" style="--c:#6C4AB0;background:#F1ECFA">
+  <header class="band" style="background:#6C4AB0">🧠 Pregunta 3 de la lectura · Completa la oración</header>
+  <div class="track"><div class="fillbar" style="width:66.67%;background:#6C4AB0"></div></div>
+  <div class="card" style="border-color:#6C4AB0">
+    <div class="body" style="font-size:30px">
+<p class="bp" style="">Valentina deseaba convertirse algún día en gran ____________.</p>
+<p class="bp" style="">Dila completa en voz alta. 🗣️</p>
+<div><button class="tbtn ctl" type="button" data-ans="ans-pir-3">👁 Ver la respuesta (maestro)</button></div>
+<div class="ansbox" id="ans-pir-3" hidden>…en gran <strong>astronauta</strong>. 🚀</div>
+    </div>
+  </div>
+  <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
+</section><section class="slide" data-i="19" style="--c:#1F3A5F;background:#E8EBEF">
   <header class="band" style="background:#1F3A5F">💌 Mi tarjeta navideña · S2-A4</header>
-  <div class="track"><div class="fillbar" style="width:61.11%;background:#1F3A5F"></div></div>
+  <div class="track"><div class="fillbar" style="width:70.37%;background:#1F3A5F"></div></div>
   <div class="card" style="border-color:#1F3A5F">
     <div class="body" style="font-size:30px">
 <p class="bp bigemoji" style="">💌 🎄 ✨</p>
@@ -377,9 +472,22 @@ select.conn-sel{font-family:inherit;font-size:23px;font-weight:700;padding:7px 1
   <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
 </section>
 
-<section class="slide" data-i="12" style="--c:#2B5EA7;background:#EAEFF6">
+<section class="slide" data-i="20" style="--c:#C2255C;background:#F9E9EF">
+  <header class="band" style="background:#C2255C">💛 El valor de mi tarjeta · S2-A4</header>
+  <div class="track"><div class="fillbar" style="width:74.07%;background:#C2255C"></div></div>
+  <div class="card" style="border-color:#C2255C">
+    <div class="body" style="font-size:25px">
+<p class="bp" style="">Antes de escribir tu tarjeta, elige <strong>el valor que quieres regalar</strong>. Ése será el corazón de tu mensaje. 💛</p>
+<table class="dtable"><tr><td>❤️ <strong>El amor</strong></td><td>🎁 <strong>La generosidad</strong></td></tr><tr><td>🤝 <strong>La solidaridad</strong></td><td>🙏 <strong>La gratitud</strong></td></tr><tr><td>👂 <strong>El respeto</strong></td><td>⭐ <strong>La amistad</strong></td></tr><tr><td>💗 <strong>La empatía</strong></td><td>🕯️ <strong>La bondad</strong></td></tr><tr><td>🕊️ <strong>La paz</strong></td><td>🌟 <strong>La esperanza</strong></td></tr></table>
+<p class="bp" style="">Ejemplo: si eliges <strong>la generosidad</strong>, tu tarjeta puede decir: "La generosidad hace que la Navidad sea más hermosa cuando compartimos con los demás".</p>
+<div><button class="tbtn ctl" type="button" data-ans="ans-valores">👁 Ver las frases de los 10 valores (maestro)</button></div>
+<div class="ansbox" id="ans-valores" hidden><strong>El amor:</strong> "El amor es el regalo más hermoso que podemos compartir en Navidad".<br><strong>La generosidad:</strong> "La generosidad hace que la Navidad sea más hermosa cuando compartimos con los demás".<br><strong>La solidaridad:</strong> "La Navidad brilla más cuando ayudamos a quienes nos necesitan".<br><strong>La gratitud:</strong> "En Navidad, dar las gracias es una hermosa manera de demostrar nuestro amor".<br><strong>El respeto:</strong> "El respeto nos enseña a escuchar, comprender y convivir con amor en Navidad".<br><strong>La amistad:</strong> "La verdadera amistad ilumina nuestros corazones como las estrellas de Navidad".<br><strong>La empatía:</strong> "En Navidad, escuchar y comprender a los demás también es una forma de regalar amor".<br><strong>La bondad:</strong> "Cada pequeño acto de bondad enciende una luz de alegría en Navidad".<br><strong>La paz:</strong> "La paz comienza en nuestro corazón cuando aprendemos a perdonar y convivir con amor".<br><strong>La esperanza:</strong> "La esperanza es una estrella que ilumina nuestros sueños y nos invita a construir un mundo mejor".</div>
+    </div>
+  </div>
+  <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
+</section><section class="slide" data-i="21" style="--c:#2B5EA7;background:#EAEFF6">
   <header class="band" style="background:#2B5EA7">📖 Lección · S2-A4 — Desear enumerando</header>
-  <div class="track"><div class="fillbar" style="width:66.67%;background:#2B5EA7"></div></div>
+  <div class="track"><div class="fillbar" style="width:77.78%;background:#2B5EA7"></div></div>
   <div class="card" style="border-color:#2B5EA7">
     <div class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.9 7.5.7-5.6 5 1.6 7.4L12 18l-6.6 3.8L7 14.4 1.4 9.4l7.5-.7z"/></svg></div>
     <div class="body" style="font-size:25px">
@@ -394,9 +502,9 @@ select.conn-sel{font-family:inherit;font-size:23px;font-weight:700;padding:7px 1
   <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
 </section>
 
-<section class="slide" data-i="13" style="--c:#0E9594;background:#E7F4F4">
+<section class="slide" data-i="22" style="--c:#0E9594;background:#E7F4F4">
   <header class="band" style="background:#0E9594">👨‍🏫 Ejemplo paso a paso · S2-A4 — La tarjeta</header>
-  <div class="track"><div class="fillbar" style="width:72.22%;background:#0E9594"></div></div>
+  <div class="track"><div class="fillbar" style="width:81.48%;background:#0E9594"></div></div>
   <div class="card" style="border-color:#0E9594">
     <div class="body" style="font-size:26px">
 <p class="bp" style=""><span class="stepchip">Paso 1</span><strong>PLANEO:</strong> ¿para quién es? ¿qué le deseo? 🧠</p>
@@ -410,9 +518,9 @@ select.conn-sel{font-family:inherit;font-size:23px;font-weight:700;padding:7px 1
   <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
 </section>
 
-<section class="slide" data-i="14" style="--c:#0E9594;background:#E7F4F4">
+<section class="slide" data-i="23" style="--c:#0E9594;background:#E7F4F4">
   <header class="band" style="background:#0E9594">🤝 Práctica guiada · S2-A4 — Revisamos juntos</header>
-  <div class="track"><div class="fillbar" style="width:77.78%;background:#0E9594"></div></div>
+  <div class="track"><div class="fillbar" style="width:85.19%;background:#0E9594"></div></div>
   <div class="card" style="border-color:#0E9594">
     <div class="body" style="font-size:27px">
 <p class="bp" style="">Este mensaje tiene errores. ¡Encuéntralos! 🔎</p>
@@ -426,9 +534,9 @@ select.conn-sel{font-family:inherit;font-size:23px;font-weight:700;padding:7px 1
   <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
 </section>
 
-<section class="slide" data-i="15" style="--c:#C0392B;background:#F9EBEA">
+<section class="slide" data-i="24" style="--c:#C0392B;background:#F9EBEA">
   <header class="band" style="background:#C0392B">✏️ Para copiar · S2-A4 — Actividad completa</header>
-  <div class="track"><div class="fillbar" style="width:83.33%;background:#C0392B"></div></div>
+  <div class="track"><div class="fillbar" style="width:88.89%;background:#C0392B"></div></div>
   <div class="card" style="border-color:#C0392B">
     <div class="body" style="font-size:26px">
 <p class="bp" style="">Planea aquí tu tarjeta: escribe tu mensaje enumerando con comas:</p>
@@ -444,9 +552,9 @@ select.conn-sel{font-family:inherit;font-size:23px;font-weight:700;padding:7px 1
   <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
 </section>
 
-<section class="slide" data-i="16" style="--c:#B57C10;background:#FAF3E7">
+<section class="slide" data-i="25" style="--c:#B57C10;background:#FAF3E7">
   <header class="band" style="background:#B57C10">🧑‍🎓 A trabajar · S2-A4</header>
-  <div class="track"><div class="fillbar" style="width:88.89%;background:#C98A12"></div></div>
+  <div class="track"><div class="fillbar" style="width:92.59%;background:#C98A12"></div></div>
   <div class="card" style="border-color:#C98A12">
     <div class="body" style="font-size:29px">
 <p class="bp" style=" font-weight:700;">🤫✏️ ¡A trabajar en mi cuaderno!</p>
@@ -458,9 +566,9 @@ select.conn-sel{font-family:inherit;font-size:23px;font-weight:700;padding:7px 1
   <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
 </section>
 
-<section class="slide" data-i="17" style="--c:#C2255C;background:#F9E9EF">
+<section class="slide" data-i="26" style="--c:#C2255C;background:#F9E9EF">
   <header class="band" style="background:#C2255C">✅ Cierre del martes · S2-A4</header>
-  <div class="track"><div class="fillbar" style="width:94.44%;background:#C2255C"></div></div>
+  <div class="track"><div class="fillbar" style="width:96.3%;background:#C2255C"></div></div>
   <div class="card" style="border-color:#C2255C">
     <div class="body" style="font-size:25px">
 <ul class="rows"><li>✔ Conté subiendo y bajando hasta 4 cifras.</li><li>✔ Mi tarjeta ya tiene su mensaje revisado con comas.</li><li>💌 Mi tarjeta queda guardada: se entrega el jueves en el convivio.</li></ul>
@@ -472,7 +580,7 @@ select.conn-sel{font-family:inherit;font-size:23px;font-weight:700;padding:7px 1
   <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
 </section>
 
-<section class="slide" data-i="18" style="--c:#C2255C;background:#F9E9EF">
+<section class="slide" data-i="27" style="--c:#C2255C;background:#F9E9EF">
   <header class="band" style="background:#C2255C">📋 Resumen del día · Martes 15 — S2-A3 y S2-A4</header>
   <div class="track"><div class="fillbar" style="width:100.0%;background:#C2255C"></div></div>
   <div class="card" style="border-color:#C2255C">
@@ -487,7 +595,7 @@ select.conn-sel{font-family:inherit;font-size:23px;font-weight:700;padding:7px 1
   <footer class="foot">3° A · Martes 15 de diciembre · S2-A3 y S2-A4 · Diciembre 🎄</footer>
 </section>
 
-<section class="slide" data-i="19" style="--c:#1F3A5F;background:#E8EBEF">
+<section class="slide" data-i="28" style="--c:#1F3A5F;background:#E8EBEF">
   <header class="band" style="background:#1F3A5F">🏠 Tarea para casa · S2-C2</header>
   <div class="card" style="border-color:#1F3A5F">
     <div class="body" style="font-size:28px">
@@ -935,6 +1043,9 @@ function fallbackCopy(txt){
 if('serviceWorker' in navigator){
   addEventListener('load',()=>{navigator.serviceWorker.register('/sw-lunes.js').catch(()=>{});});
 }
+</script>
+<script>
+document.querySelectorAll('.optbtn').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.optbtn[data-opt="'+b.dataset.opt+'"]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');});});
 </script>
 </body>
 </html>
