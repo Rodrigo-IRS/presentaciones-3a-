@@ -2,7 +2,7 @@
    Nació con el deck del lunes 14 (S1-Lunes_WEB v4.1) y desde Indice_WEB_v1.1
    también guarda el índice (hub) para que abra sin señal tras la primera
    visita, y desde S2-Martes_WEB_v1.0 (Indice_WEB_v1.4) también el deck del
-   martes 15, y desde S2-Miercoles_WEB_v1.1 también el deck del miércoles 16.
+   martes 15, y desde S2-Miercoles_WEB_v1.1 también el deck del miércoles 16 (su caché sube a miercoles16-v3 con S2-Miercoles_WEB_v1.2).
    Es UN solo service worker para todo el sitio: el ámbito (la raíz)
    sólo admite un registro, así que el índice y el deck del lunes registran
    este mismo archivo.
@@ -11,7 +11,7 @@
 const CACHE_LUNES = 'lunes14-v41';
 const CACHE_HUB = 'hub-v1';
 const CACHE_MARTES = 'martes15-v11';
-const CACHE_MIERCOLES = 'miercoles16-v2';
+const CACHE_MIERCOLES = 'miercoles16-v3';
 const PAGE_LUNES = '/lunes-14.html';
 const PAGE_MARTES = '/martes-15.html';
 const PAGE_MIERCOLES = '/miercoles-16.html';
