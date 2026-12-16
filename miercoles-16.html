@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- S2-Miercoles_WEB_v1.1 -->
+<!-- S2-Miercoles_WEB_v1.2 -->
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
@@ -200,13 +200,13 @@ select.conn-sel{font-family:inherit;font-size:23px;font-weight:700;padding:7px 1
 
 <style>
 /* ===== Miércoles 16: ejercicio de valores, memoria y láminas ===== */
-.valrow{display:flex;align-items:center;gap:14px;padding:10px 2px;border-bottom:2px solid rgba(0,0,0,.09);flex-wrap:wrap;text-align:left}
+.valrow{display:flex;align-items:center;gap:14px;padding:5px 2px;border-bottom:2px solid rgba(0,0,0,.09);flex-wrap:wrap;text-align:left}
 .valrow:last-of-type{border-bottom:none}
 .valrow .sit{flex:1 1 430px}
 .valrow .mark{font-size:26px;font-weight:800;min-width:34px;text-align:center}
 .valrow.ok .mark{color:#1E9E62}
 .valrow.bad .mark{color:#C0392B}
-.checkbtn{display:inline-block;margin-top:16px;background:var(--c);border:none;color:#fff;font-family:inherit;font-size:21px;font-weight:700;padding:13px 24px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.checkbtn{display:inline-block;margin-top:10px;background:var(--c);border:none;color:#fff;font-family:inherit;font-size:21px;font-weight:700;padding:13px 24px;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #valFeedback{margin-top:12px;font-weight:700}
 .wordchips{text-align:center}
 .wordchips span{display:inline-block;background:#fff;border:3px solid var(--c);border-radius:16px;padding:12px 20px;margin:7px;font-size:33px;font-weight:800}
@@ -219,6 +219,13 @@ table.colorgrid{width:100%;border-collapse:separate;border-spacing:14px 8px}
 table.colorgrid td{width:50%;text-align:center;vertical-align:top}
 table.colorgrid img{height:196px;max-width:100%;object-fit:contain;background:#fff;border:3px solid var(--c);border-radius:14px;padding:6px;box-sizing:border-box}
 table.colorgrid .cap{font-weight:700;font-size:22px;margin-top:2px}
+/* ===== Miércoles 16 v1.2: ejemplo resuelto y tabla de significados ===== */
+.valrow.ejemplo{background:#FBF3DC;border:2px dashed #B57C10;border-radius:12px;padding:10px 12px}
+.valrow.ejemplo select{opacity:.75}
+table.sigtable{font-size:21px}
+table.sigtable th{font-size:21px;padding:8px 12px}
+table.sigtable td{padding:9px 12px}
+table.sigtable tr.ejrow td{background:#FBF3DC}
 </style>
 </head>
 <body>
@@ -249,7 +256,7 @@ table.colorgrid .cap{font-weight:700;font-size:22px;margin-top:2px}
 </section>
 <section class="slide" data-i="1" style="--c:#0E9594;background:#E7F4F4">
   <header class="band" style="background:#0E9594">🌟 Apertura · Hoy es un día especial</header>
-  <div class="track"><div class="fillbar" style="width:9.09%;background:#0E9594"></div></div>
+  <div class="track"><div class="fillbar" style="width:7.69%;background:#0E9594"></div></div>
   <div class="card" style="border-color:#0E9594">
     <div class="body" style="font-size:26px">
 
@@ -262,7 +269,7 @@ table.colorgrid .cap{font-weight:700;font-size:22px;margin-top:2px}
 </section>
 <section class="slide" data-i="2" style="--c:#C2255C;background:#F9E9EF">
   <header class="band" style="background:#C2255C">💛 Valores · El convivio y la posada</header>
-  <div class="track"><div class="fillbar" style="width:18.18%;background:#C2255C"></div></div>
+  <div class="track"><div class="fillbar" style="width:15.38%;background:#C2255C"></div></div>
   <div class="card" style="border-color:#C2255C">
     <div class="body" style="font-size:26px">
 
@@ -274,12 +281,13 @@ table.colorgrid .cap{font-weight:700;font-size:22px;margin-top:2px}
 </section>
 <section class="slide" data-i="3" style="--c:#C2255C;background:#F9E9EF">
   <header class="band" style="background:#C2255C">💛 Valores · ¿Qué valor es? Elige y comprueba</header>
-  <div class="track"><div class="fillbar" style="width:27.27%;background:#C2255C"></div></div>
+  <div class="track"><div class="fillbar" style="width:23.08%;background:#C2255C"></div></div>
   <div class="card" style="border-color:#C2255C">
-    <div class="body" style="font-size:26px">
+    <div class="body" style="font-size:22px">
 
-<p class="bp" style="">Lee cada situación y elige el valor que se está viviendo. Al terminar, toca <strong>Comprobar</strong>.</p>
+<p class="bp" style="">La primera ya viene resuelta como <strong>ejemplo</strong>. Elige el valor de cada situación.</p>
 <div class="vallist">
+<div class="valrow ejemplo" data-ans="Compartir"><span class="sit"><span class="stepchip">EJEMPLO</span>Guardo un dulce para mi compañero que fue al baño.</span><select class="conn-sel" aria-label="Valor del ejemplo (ya resuelto)" disabled><option value="Compartir" selected>Compartir</option></select><span class="mark" aria-hidden="true">✔</span></div>
 <div class="valrow" data-ans="Compartir"><span class="sit">1. A un compañero no le tocó ponche y le doy la mitad del mío.</span><select class="conn-sel ctl" aria-label="Valor de la situación 1"><option value="">Elige el valor…</option><option value="Compartir">Compartir</option><option value="Respeto">Respeto</option><option value="Gratitud">Gratitud</option><option value="Colaboración">Colaboración</option><option value="Cuidado mutuo">Cuidado mutuo</option></select><span class="mark" aria-hidden="true"></span></div>
 <div class="valrow" data-ans="Respeto"><span class="sit">2. Espero mi turno para pegarle a la piñata, sin empujar.</span><select class="conn-sel ctl" aria-label="Valor de la situación 2"><option value="">Elige el valor…</option><option value="Compartir">Compartir</option><option value="Respeto">Respeto</option><option value="Gratitud">Gratitud</option><option value="Colaboración">Colaboración</option><option value="Cuidado mutuo">Cuidado mutuo</option></select><span class="mark" aria-hidden="true"></span></div>
 <div class="valrow" data-ans="Gratitud"><span class="sit">3. Le digo gracias a las personas que prepararon la comida.</span><select class="conn-sel ctl" aria-label="Valor de la situación 3"><option value="">Elige el valor…</option><option value="Compartir">Compartir</option><option value="Respeto">Respeto</option><option value="Gratitud">Gratitud</option><option value="Colaboración">Colaboración</option><option value="Cuidado mutuo">Cuidado mutuo</option></select><span class="mark" aria-hidden="true"></span></div>
@@ -294,8 +302,20 @@ table.colorgrid .cap{font-weight:700;font-size:22px;margin-top:2px}
   <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
 </section>
 <section class="slide" data-i="4" style="--c:#C2255C;background:#F9E9EF">
+  <header class="band" style="background:#C2255C">💛 Valores · Copio el significado de cada valor</header>
+  <div class="track"><div class="fillbar" style="width:30.77%;background:#C2255C"></div></div>
+  <div class="card" style="border-color:#C2255C">
+    <div class="body" style="font-size:23px">
+
+<p class="bp" style=" font-weight:700;">✏️ Copia en tu cuaderno qué significa cada valor. La fila de la <strong>Paz</strong> ya viene resuelta como ejemplo: así se copia cada uno.</p>
+<table class="dtable sigtable"><tr><th>Valor</th><th>Qué significa</th><th>Valor</th><th>Qué significa</th></tr><tr><td>💛 <strong>Amor</strong></td><td>Querer mucho a las personas y cuidarlas.</td><td>🤝 <strong>Amistad</strong></td><td>Ser buenos compañeros que se ayudan y juegan juntos.</td></tr><tr class="ejrow"><td>⭐ <strong>Paz</strong> · EJEMPLO</td><td>Estar tranquilos y sin peleas, tratándonos bien. ✔</td><td>🤲 <strong>Solidaridad</strong></td><td>Ayudar a quien lo necesita, sin esperar nada a cambio.</td></tr><tr><td>👂 <strong>Respeto</strong></td><td>Escuchar a los demás y tratarlos bien.</td><td>🌈 <strong>Tolerancia</strong></td><td>Aceptar que otros piensen o sean diferentes.</td></tr><tr><td>⚖️ <strong>Igualdad</strong></td><td>Tratar a todas las personas como valiosas.</td><td>✋ <strong>Honestidad</strong></td><td>Decir la verdad y no tomar lo que no es mío.</td></tr><tr><td>✅ <strong>Responsabilidad</strong></td><td>Cumplir lo que me toca hacer y cuidar mis cosas.</td><td>🎉 <strong>En la posada</strong></td><td>Mañana vivo estos valores con mi grupo.</td></tr></table>
+    </div>
+  </div>
+  <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
+</section>
+<section class="slide" data-i="5" style="--c:#C2255C;background:#F9E9EF">
   <header class="band" style="background:#C2255C">💛 Valores · Mi valor para la posada</header>
-  <div class="track"><div class="fillbar" style="width:36.36%;background:#C2255C"></div></div>
+  <div class="track"><div class="fillbar" style="width:38.46%;background:#C2255C"></div></div>
   <div class="card" style="border-color:#C2255C">
     <div class="body" style="font-size:26px">
 
@@ -308,9 +328,26 @@ table.colorgrid .cap{font-weight:700;font-size:22px;margin-top:2px}
   </div>
   <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
 </section>
-<section class="slide" data-i="5" style="--c:#2B5EA7;background:#EAEFF6">
+<section class="slide" data-i="6" style="--c:#C2255C;background:#F9E9EF">
+  <header class="band" style="background:#C2255C">✏️ Valores · Escribo una historia en mi cuaderno</header>
+  <div class="track"><div class="fillbar" style="width:46.15%;background:#C2255C"></div></div>
+  <div class="card" style="border-color:#C2255C">
+    <div class="body" style="font-size:25px">
+
+<p class="bp" style=" font-weight:700;">Escribe en tu cuaderno una historia corta (de 5 a 8 renglones) donde se vea un valor: el que elegiste para la posada u otro de los que copiaste. Puede pasar en la posada o en la escuela. ✏️</p>
+<p class="bp" style="">Para empezar, puedes usar estas ayudas:</p>
+<ul class="rows cols2"><li>«Había una vez…»</li><li>«Un día en la posada…»</li><li>«De pronto…»</li><li>«Al final…»</li></ul>
+<p class="bp" style="">Y para cerrar tu historia: <strong>«El valor que se vio fue… porque…»</strong></p>
+<p class="bp" style="">Primero escucha el ejemplo que tu maestro va a leer; luego escribe la tuya.</p>
+<div><button class="tbtn ctl" type="button" data-ans="ans-historia-ej">👁 Ver un ejemplo (maestro)</button></div>
+<div class="ansbox" id="ans-historia-ej" hidden><strong>Ejemplo de historia:</strong><br>Había una vez una niña llamada Lucía que llegó a la posada con su canasta de dulces. Un día en la posada, vio que a su compañero no le había tocado aguinaldo y estaba triste. De pronto, Lucía partió su bolsa de dulces en dos y le dio la mitad, con una sonrisa. Al final, los dos comieron contentos y jugaron juntos toda la tarde.<br><strong>El valor que se vio fue COMPARTIR, porque Lucía dio la mitad de lo suyo para que nadie se quedara sin dulces.</strong></div>
+    </div>
+  </div>
+  <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
+</section>
+<section class="slide" data-i="7" style="--c:#2B5EA7;background:#EAEFF6">
   <header class="band" style="background:#2B5EA7">🧠 Memoria de palabras — Observa y memoriza</header>
-  <div class="track"><div class="fillbar" style="width:45.45%;background:#2B5EA7"></div></div>
+  <div class="track"><div class="fillbar" style="width:53.85%;background:#2B5EA7"></div></div>
   <div class="card" style="border-color:#2B5EA7">
     <div class="body" style="font-size:26px">
 
@@ -321,9 +358,9 @@ table.colorgrid .cap{font-weight:700;font-size:22px;margin-top:2px}
   </div>
   <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
 </section>
-<section class="slide" data-i="6" style="--c:#2B5EA7;background:#EAEFF6">
+<section class="slide" data-i="8" style="--c:#2B5EA7;background:#EAEFF6">
   <header class="band" style="background:#2B5EA7">🧠 Memoria de palabras — ¡A escribir!</header>
-  <div class="track"><div class="fillbar" style="width:54.55%;background:#2B5EA7"></div></div>
+  <div class="track"><div class="fillbar" style="width:61.54%;background:#2B5EA7"></div></div>
   <div class="card" style="border-color:#2B5EA7">
     <div class="body" style="font-size:26px">
 
@@ -335,9 +372,9 @@ table.colorgrid .cap{font-weight:700;font-size:22px;margin-top:2px}
   </div>
   <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
 </section>
-<section class="slide" data-i="7" style="--c:#2B5EA7;background:#EAEFF6">
+<section class="slide" data-i="9" style="--c:#2B5EA7;background:#EAEFF6">
   <header class="band" style="background:#2B5EA7">🃏 Memoria · Juego de tarjetas</header>
-  <div class="track"><div class="fillbar" style="width:63.64%;background:#2B5EA7"></div></div>
+  <div class="track"><div class="fillbar" style="width:69.23%;background:#2B5EA7"></div></div>
   <div class="card" style="border-color:#2B5EA7">
     <div class="body" style="font-size:26px">
 
@@ -349,9 +386,9 @@ table.colorgrid .cap{font-weight:700;font-size:22px;margin-top:2px}
   </div>
   <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
 </section>
-<section class="slide" data-i="8" style="--c:#C0392B;background:#F9EBEA">
+<section class="slide" data-i="10" style="--c:#C0392B;background:#F9EBEA">
   <header class="band" style="background:#C0392B">🎨 Láminas para colorear · Se entregan impresas</header>
-  <div class="track"><div class="fillbar" style="width:72.73%;background:#C0392B"></div></div>
+  <div class="track"><div class="fillbar" style="width:76.92%;background:#C0392B"></div></div>
   <div class="card" style="border-color:#C0392B">
     <div class="body" style="font-size:26px">
 
@@ -361,9 +398,9 @@ table.colorgrid .cap{font-weight:700;font-size:22px;margin-top:2px}
   </div>
   <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
 </section>
-<section class="slide" data-i="9" style="--c:#C2255C;background:#F9E9EF">
+<section class="slide" data-i="11" style="--c:#C2255C;background:#F9E9EF">
   <header class="band" style="background:#C2255C">📋 Resumen del día · Miércoles 16 — Cierre de la Secuencia 2</header>
-  <div class="track"><div class="fillbar" style="width:81.82%;background:#C2255C"></div></div>
+  <div class="track"><div class="fillbar" style="width:84.62%;background:#C2255C"></div></div>
   <div class="card" style="border-color:#C2255C">
     <div class="body" style="font-size:26px">
 
@@ -376,7 +413,7 @@ table.colorgrid .cap{font-weight:700;font-size:22px;margin-top:2px}
   </div>
   <footer class="foot">3° A · Secuencia S2 «Palabras de Navidad y el conteo de la posada» · Diciembre 🎄</footer>
 </section>
-<section class="slide" data-i="10" style="--c:#1F3A5F;background:#E8EBEF">
+<section class="slide" data-i="12" style="--c:#1F3A5F;background:#E8EBEF">
   <header class="band" style="background:#1F3A5F">⭐ Cierre · ¡Felices vacaciones!</header>
   <div class="track"><div class="fillbar" style="width:100%;background:#1F3A5F"></div></div>
   <div class="card ancla-card" style="border-color:#1F3A5F">
@@ -410,7 +447,7 @@ table.colorgrid .cap{font-weight:700;font-size:22px;margin-top:2px}
 <script>
 
 const slides=[...document.querySelectorAll('.slide')];
-const notes=["APERTURA del miércoles: último día de clases del año, jornada corta (salida a las 10:30). Hoy NO hay comedor; el convivio de docentes es a las 11:00, ya sin niños. El deck se precarga solo para funcionar sin señal: ábrelo una vez con internet y quedará guardado en el iPad.\nGUION DE IVÁN: Saluda, presenta el día con la agenda de la lámina y recuerda las rutinas (miro, escucho, levanto la mano, manos limpias).\nQUÉ HACE EL GRUPO: Responde al saludo y dice qué actividad le emociona más de hoy.\nTIEMPO ESTIMADO: 8:30–8:38 (apertura)\nAPOYO DUA CLAVE: Agenda visual completa desde el inicio; hoy NO hay contenido nuevo de cuadernillo: es cierre con valores, memoria y colorear.\nTRANSICIÓN: «Veamos cómo queda nuestra semana».", "GUION DE IVÁN: Lee la tabla de la semana: hoy último día de clases con salida a las 10:30; mañana jueves la posada (convivio, sin clases); el viernes no hay clases; en enero regresamos. Recuerda que las tarjetas de ayer se entregan mañana en la posada.\nQUÉ HACE EL GRUPO: Escucha y repite en coro qué pasa cada día.\nTIEMPO ESTIMADO: 8:38–8:45\nAPOYO DUA CLAVE: La tabla deja la semana a la vista de niños y tutores; nada queda a la memoria.\nTRANSICIÓN: «Para que la posada salga bonita, recordemos nuestros valores».", "GUION DE IVÁN: Lee la tabla de valores con un ejemplo breve de cada uno; conecta con las comisiones de la S2-A2 (colaboración, reciprocidad y cuidado mutuo) y con el valor-corazón de las tarjetas de ayer.\nQUÉ HACE EL GRUPO: Dice en coro el valor que corresponde a cada ejemplo que el maestro narre.\nTIEMPO ESTIMADO: 8:45–8:55 (valores, Ética, Naturaleza y Sociedades)\nAPOYO DUA CLAVE: Cada valor va atado a una situación concreta de la posada, no a una definición abstracta.\nTRANSICIÓN: «Ahora ustedes: ¿qué valor se vive en cada situación?».", "GUION DE IVÁN: Lee la primera situación en voz alta y modela cómo elegir el valor en el menú; después cada quien (o por parejas en la pantalla) elige en las demás. Al final toca «Comprobar» y repasa en voz alta las que salieron con ✗, sin señalar a nadie. El botón «Ver las respuestas (maestro)» abre la clave en ventana modal.\nQUÉ HACE EL GRUPO: Elige el valor de cada situación y corrige con la comprobación.\nTIEMPO ESTIMADO: 8:55–9:11 (ejercicio de valores)\nAPOYO DUA CLAVE: La verificación es inmediata y del grupo, no una calificación; el error se conversa, no se sanciona.\nTRANSICIÓN: «Elige el valor que TÚ vas a cuidar mañana en la posada».", "GUION DE IVÁN: Cada quien toca en pantalla el valor que se compromete a cuidar mañana (o lo dice en voz alta si se trabaja en coro); el maestro lo registra de un vistazo. Después, la carita de autoevaluación del día. Ambas marcas viajan al resumen del día.\nQUÉ HACE EL GRUPO: Elige su valor para la posada y marca su carita.\nTIEMPO ESTIMADO: 9:11–9:20 (cierre del bloque de valores)\nAPOYO DUA CLAVE: El compromiso es elegido por cada niño, no impuesto; cualquiera de los cinco valores es válido.\nTRANSICIÓN: «A entrenar la memoria: miren las palabras».", "GUION DE IVÁN: «Observen las seis palabras durante 30 segundos, en orden». Controla el tiempo con su reloj; puede repetir la ronda una vez si el grupo lo pide. Al terminar avanza a la siguiente lámina sin avisar qué sigue.\nQUÉ HACE EL GRUPO: Mira las palabras en silencio y las repite mentalmente en orden.\nTIEMPO ESTIMADO: 9:20–9:27 (memoria de palabras, calentamiento)\nAPOYO DUA CLAVE: Cada palabra trae su dibujo (emoji) como apoyo visual; son palabras nuevas, distintas a las del martes.\nTRANSICIÓN: «¡A cubrir! Ahora escríbanlas de memoria».", "GUION DE IVÁN: Dicta el arranque: «Escriban en su cuaderno las seis palabras en el mismo orden, sin mirar». Da unos minutos y luego pide comparar con la pareja. El botón «Ver las palabras (maestro)» muestra la serie correcta en ventana modal.\nQUÉ HACE EL GRUPO: Escribe de memoria, compara con su pareja y corrige.\nTIEMPO ESTIMADO: 9:27–9:35 (memoria de palabras)\nAPOYO DUA CLAVE: La comparación es entre pares y sin calificación; importa el esfuerzo de recordar.\nTRANSICIÓN: «Sigue el juego de tarjetas: a encontrar las parejas».", "GUION DE IVÁN: Explica el juego: tocar dos tarjetas; si son pareja quedan descubiertas. Juega en pantalla con voluntarios por turnos (o por equipos que dicen qué tarjetas tocar). El botón «Mezclar y jugar otra vez» reinicia con las tarjetas en otro orden.\nQUÉ HACE EL GRUPO: Por turnos, dice o toca las dos tarjetas que quiere voltear y recuerda dónde quedó cada dibujo.\nTIEMPO ESTIMADO: 9:35–9:48 (juego de memoria)\nAPOYO DUA CLAVE: Juego colectivo en la pantalla grande: nadie queda expuesto solo y todos entrenan la memoria.\nTRANSICIÓN: «A colorear: su maestro les entrega la lámina impresa».", "GUION DE IVÁN: Muestra las cuatro láminas en pantalla y reparte las impresas (PDF «Dibujos de Navidad para colorear», en Materiales de clase). Cada quien elige una y colorea en su mesa; el maestro circula y conversa sobre los colores elegidos.\nQUÉ HACE EL GRUPO: Elige su lámina y colorea con calma.\nTIEMPO ESTIMADO: 9:48–10:10 (colorear)\nAPOYO DUA CLAVE: Actividad tranquila de cierre, sin respuesta correcta: cualquier color es válido.\nTRANSICIÓN: «Guarden sus colores: vamos a cerrar el día».", "GUION DE IVÁN: Esta lámina junta lo marcado en pantalla hoy: el valor que cada quien eligió para la posada y la autoevaluación. Toca «Copiar resumen» y pégalo en el chat con Cefy para asentarlo en el Registro Integral.\nQUÉ HACE EL GRUPO: Ve el resumen y guarda sus materiales.\nTIEMPO ESTIMADO: 10:10–10:18\nTRANSICIÓN: Pasa a la despedida.", "GUION DE IVÁN: Lee el mensaje de despedida con el grupo; recuerda: mañana la posada (las tarjetas se entregan ahí), el viernes no hay clases y en enero regresamos. Salida ordenada a las 10:30.\nQUÉ HACE EL GRUPO: Se despide, recoge sus cosas y sale en orden.\nTIEMPO ESTIMADO: 10:18–10:30 (cierre y salida)\nAPOYO DUA CLAVE: Cierre alegre y breve; la información de la semana ya quedó en la tabla de la segunda lámina.\nTRANSICIÓN: Salida ordenada a las 10:30. ¡Felices vacaciones!"];
+const notes=["APERTURA del miércoles: último día de clases del año, jornada corta (salida a las 10:30). Hoy NO hay comedor; el convivio de docentes es a las 11:00, ya sin niños. El deck se precarga solo para funcionar sin señal: ábrelo una vez con internet y quedará guardado en el iPad.\nGUION DE IVÁN: Saluda, presenta el día con la agenda de la lámina y recuerda las rutinas (miro, escucho, levanto la mano, manos limpias).\nQUÉ HACE EL GRUPO: Responde al saludo y dice qué actividad le emociona más de hoy.\nTIEMPO ESTIMADO: 8:30–8:37 (apertura)\nAPOYO DUA CLAVE: Agenda visual completa desde el inicio; hoy el trabajo fuerte va en el cuaderno: copiar los significados de los valores y escribir una historia, además de la memoria y el colorear.\nTRANSICIÓN: «Veamos cómo queda nuestra semana».","GUION DE IVÁN: Lee la tabla de la semana: hoy último día de clases con salida a las 10:30; mañana jueves la posada (convivio, sin clases); el viernes no hay clases; en enero regresamos. Recuerda que las tarjetas de ayer se entregan mañana en la posada.\nQUÉ HACE EL GRUPO: Escucha y repite en coro qué pasa cada día.\nTIEMPO ESTIMADO: 8:37–8:43\nAPOYO DUA CLAVE: La tabla deja la semana a la vista de niños y tutores; nada queda a la memoria.\nTRANSICIÓN: «Para que la posada salga bonita, recordemos nuestros valores».","GUION DE IVÁN: Lee la tabla de valores con un ejemplo breve de cada uno; conecta con las comisiones de la S2-A2 (colaboración, reciprocidad y cuidado mutuo) y con el valor-corazón de las tarjetas de ayer.\nQUÉ HACE EL GRUPO: Dice en coro el valor que corresponde a cada ejemplo que el maestro narre.\nTIEMPO ESTIMADO: 8:43–8:51 (valores, Ética, Naturaleza y Sociedades)\nAPOYO DUA CLAVE: Cada valor va atado a una situación concreta de la posada, no a una definición abstracta.\nTRANSICIÓN: «Ahora ustedes: ¿qué valor se vive en cada situación?».","GUION DE IVÁN: La primera fila ya viene resuelta como EJEMPLO (Compartir): léela en voz alta y modela con ella cómo se elige el valor en el menú. Después cada quien (o por parejas en la pantalla) elige en las cinco situaciones. Al final toca «Comprobar» y repasa en voz alta las que salieron con ✗, sin señalar a nadie (la fila del ejemplo no cuenta en la comprobación). El botón «Ver las respuestas (maestro)» abre la clave en ventana modal.\nQUÉ HACE EL GRUPO: Elige el valor de cada situación y corrige con la comprobación.\nTIEMPO ESTIMADO: 8:51–9:03 (ejercicio de valores)\nAPOYO DUA CLAVE: La verificación es inmediata y del grupo, no una calificación; el error se conversa, no se sanciona.\nTRANSICIÓN: «Ahora copien en su cuaderno qué significa cada valor».","GUION DE IVÁN: Lee la consigna y el ejemplo ya resuelto (la Paz: «estar tranquilos y sin peleas, tratándonos bien»). Deja la tabla PROYECTADA todo el tiempo mientras el grupo copia los nueve significados en su cuaderno; no avances de lámina. Circula por el aula, revisa que copien completo y ayuda a quien se atrase leyéndole el renglón en voz alta.\nQUÉ HACE EL GRUPO: Copia en su cuaderno la tabla de valores con su significado, a su ritmo.\nTIEMPO ESTIMADO: 9:03–9:16 (copia en el cuaderno)\nAPOYO DUA CLAVE: La tabla queda a la vista todo el tiempo y el ejemplo de la Paz muestra cómo debe quedar cada renglón copiado; nadie copia de memoria.\nTRANSICIÓN: «Guarden el lápiz un momento: elige el valor que TÚ vas a cuidar mañana en la posada».","GUION DE IVÁN: Cada quien toca en pantalla el valor que se compromete a cuidar mañana (o lo dice en voz alta si se trabaja en coro); el maestro lo registra de un vistazo. Después, la carita de autoevaluación del día. Ambas marcas viajan al resumen del día.\nQUÉ HACE EL GRUPO: Elige su valor para la posada y marca su carita.\nTIEMPO ESTIMADO: 9:16–9:23 (cierre del bloque de valores)\nAPOYO DUA CLAVE: El compromiso es elegido por cada niño, no impuesto; cualquiera de los cinco valores es válido.\nTRANSICIÓN: «Con ése valor en mente, escribe una historia en tu cuaderno».","GUION DE IVÁN: Lee la consigna: una historia corta (5 a 8 renglones) donde se vea un valor, en la posada o en la escuela. Abre el ejemplo con el botón «Ver un ejemplo (maestro)» y léanlo juntos en el modal; señala cómo empieza («Había una vez…»), qué pasa y cómo cierra nombrando el valor («El valor que se vio fue COMPARTIR, porque…»). Después cada quien escribe la suya en el cuaderno usando las ayudas de la lámina, que queda proyectada. Circula y apoya a quien no sepa cómo empezar.\nQUÉ HACE EL GRUPO: Escucha el ejemplo y escribe su propia historia en el cuaderno; quien termina puede leérsela a su pareja.\nTIEMPO ESTIMADO: 9:23–9:39 (escritura en el cuaderno)\nAPOYO DUA CLAVE: Ejemplo completo leído antes de escribir y ayudas de inicio visibles todo el tiempo: nadie arranca de una página en blanco.\nTRANSICIÓN: «Guarden su historia: a entrenar la memoria, miren las palabras».","GUION DE IVÁN: «Observen las seis palabras durante 30 segundos, en orden». Controla el tiempo con su reloj; puede repetir la ronda una vez si el grupo lo pide. Al terminar avanza a la siguiente lámina sin avisar qué sigue.\nQUÉ HACE EL GRUPO: Mira las palabras en silencio y las repite mentalmente en orden.\nTIEMPO ESTIMADO: 9:39–9:44 (memoria de palabras, calentamiento)\nAPOYO DUA CLAVE: Cada palabra trae su dibujo (emoji) como apoyo visual; son palabras nuevas, distintas a las del martes.\nTRANSICIÓN: «¡A cubrir! Ahora escríbanlas de memoria».","GUION DE IVÁN: Dicta el arranque: «Escriban en su cuaderno las seis palabras en el mismo orden, sin mirar». Da unos minutos y luego pide comparar con la pareja. El botón «Ver las palabras (maestro)» muestra la serie correcta en ventana modal.\nQUÉ HACE EL GRUPO: Escribe de memoria, compara con su pareja y corrige.\nTIEMPO ESTIMADO: 9:44–9:50 (memoria de palabras)\nAPOYO DUA CLAVE: La comparación es entre pares y sin calificación; importa el esfuerzo de recordar.\nTRANSICIÓN: «Sigue el juego de tarjetas: a encontrar las parejas».","GUION DE IVÁN: Explica el juego: tocar dos tarjetas; si son pareja quedan descubiertas. Juega en pantalla con voluntarios por turnos (o por equipos que dicen qué tarjetas tocar). El botón «Mezclar y jugar otra vez» reinicia con las tarjetas en otro orden.\nQUÉ HACE EL GRUPO: Por turnos, dice o toca las dos tarjetas que quiere voltear y recuerda dónde quedó cada dibujo.\nTIEMPO ESTIMADO: 9:50–10:00 (juego de memoria)\nAPOYO DUA CLAVE: Juego colectivo en la pantalla grande: nadie queda expuesto solo y todos entrenan la memoria.\nTRANSICIÓN: «A colorear: su maestro les entrega la lámina impresa».","GUION DE IVÁN: Es la actividad de cierre y se hace SI QUEDA TIEMPO tras la historia y la memoria; si el tiempo aprieta, reparte las láminas para colorear en casa y pasa directo al resumen. Muestra las cuatro láminas en pantalla y reparte las impresas (PDF «Dibujos de Navidad para colorear», en Materiales de clase). Cada quien elige una y colorea en su mesa; el maestro circula y conversa sobre los colores elegidos.\nQUÉ HACE EL GRUPO: Elige su lámina y colorea con calma.\nTIEMPO ESTIMADO: 10:00–10:14 (colorear, si queda tiempo)\nAPOYO DUA CLAVE: Actividad tranquila de cierre, sin respuesta correcta: cualquier color es válido.\nTRANSICIÓN: «Guarden sus colores: vamos a cerrar el día».","GUION DE IVÁN: Esta lámina junta lo marcado en pantalla hoy: el valor que cada quien eligió para la posada y la autoevaluación. Toca «Copiar resumen» y pégalo en el chat con Cefy para asentarlo en el Registro Integral.\nQUÉ HACE EL GRUPO: Ve el resumen y guarda sus materiales.\nTIEMPO ESTIMADO: 10:14–10:21\nTRANSICIÓN: Pasa a la despedida.","GUION DE IVÁN: Lee el mensaje de despedida con el grupo; recuerda: mañana la posada (las tarjetas se entregan ahí), el viernes no hay clases y en enero regresamos. Salida ordenada a las 10:30.\nQUÉ HACE EL GRUPO: Se despide, recoge sus cosas y sale en orden.\nTIEMPO ESTIMADO: 10:21–10:30 (cierre y salida)\nAPOYO DUA CLAVE: Cierre alegre y breve; la información de la semana ya quedó en la tabla de la segunda lámina.\nTRANSICIÓN: Salida ordenada a las 10:30. ¡Felices vacaciones!"];
 let cur=0;
 const counter=document.getElementById('counter');
 const notesPanel=document.getElementById('notes');
@@ -836,7 +873,7 @@ const valCheck=document.getElementById('valCheck');
 if(valCheck){
   armTap(valCheck,()=>{
     let ok=0,total=0;
-    document.querySelectorAll('.valrow').forEach(r=>{
+    document.querySelectorAll('.valrow:not(.ejemplo)').forEach(r=>{
       total++;
       const sel=r.querySelector('select');
       const mark=r.querySelector('.mark');
@@ -885,7 +922,7 @@ if(valCheck){
   const reset=document.getElementById('memReset');
   if(reset)reset.addEventListener('click',ev=>{ev.stopPropagation();build()});
 })();
-/* Modo sin señal: el service worker del sitio (sw-lunes.js, el mismo registro de la raíz) guarda este deck en su caché miercoles16-v2, con sus láminas para colorear */
+/* Modo sin señal: el service worker del sitio (sw-lunes.js, el mismo registro de la raíz) guarda este deck en su caché miercoles16-v3, con sus láminas para colorear */
 if('serviceWorker' in navigator){
   addEventListener('load',()=>{navigator.serviceWorker.register('/sw-lunes.js').catch(()=>{});});
 }
