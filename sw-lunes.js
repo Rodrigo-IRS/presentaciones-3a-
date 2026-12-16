@@ -2,8 +2,8 @@
    Nació con el deck del lunes 14 (S1-Lunes_WEB v4.1) y desde Indice_WEB_v1.1
    también guarda el índice (hub) para que abra sin señal tras la primera
    visita, y desde S2-Martes_WEB_v1.0 (Indice_WEB_v1.4) también el deck del
-   martes 15, y desde S2-Miercoles_WEB_v1.1 también el deck del miércoles 16
-   con sus láminas para colorear. Es UN solo service worker para todo el sitio: el ámbito (la raíz)
+   martes 15, y desde S2-Miercoles_WEB_v1.1 también el deck del miércoles 16.
+   Es UN solo service worker para todo el sitio: el ámbito (la raíz)
    sólo admite un registro, así que el índice y el deck del lunes registran
    este mismo archivo.
    Estrategia en ambas páginas: red primero (siempre la versión más nueva con
@@ -15,7 +15,7 @@ const CACHE_MIERCOLES = 'miercoles16-v2';
 const PAGE_LUNES = '/lunes-14.html';
 const PAGE_MARTES = '/martes-15.html';
 const PAGE_MIERCOLES = '/miercoles-16.html';
-const ASSETS_MIERCOLES = [PAGE_MIERCOLES, '/colorear-arbol.jpg', '/colorear-feliz-navidad.jpg', '/colorear-santa.jpg', '/colorear-esfera.jpg'];
+const ASSETS_MIERCOLES = [PAGE_MIERCOLES]; // las láminas para colorear van incrustadas en el propio archivo del deck
 const PAGES_HUB = ['/', '/index.html'];
 
 self.addEventListener('install', (e) => {
